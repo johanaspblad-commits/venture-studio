@@ -72,8 +72,9 @@ for name, role, title, model, usd, caps in AGENTS:
             "timeoutSec": 1800,
             "env": {
                 "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
-                "ANTHROPIC_API_KEY": "",
-                "ANTHROPIC_AUTH_TOKEN": {"type": "secret_ref", "secretId": sec["id"], "version": "latest"},
+                # Som API-nyckel (inte AUTH_TOKEN) så att Paperclip räknar körningarna som API-kostnad
+                # och dess budgetstopp fungerar. OpenRouter accepterar x-api-key.
+                "ANTHROPIC_API_KEY": {"type": "secret_ref", "secretId": sec["id"], "version": "latest"},
             },
         },
         "runtimeConfig": {"heartbeat": {"enabled": False, "wakeOnDemand": True, "maxConcurrentRuns": 1}},
