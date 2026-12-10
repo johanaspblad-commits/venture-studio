@@ -1,0 +1,58 @@
+# AI Venture Studio – grundserver (fas E1)
+# Tjänster: Postgres (Paperclip + venture-modul), Paperclip, Caddy (TLS).
+# Hemligheter läses från .env som skapas på servern från 1Password (se README).
+services:
+  postgres:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?saknas}
+      POSTGRES_DB: paperclip
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+      - ../venture-module/schema.sql:/docker-entrypoint-initdb.d/20-venture.sql:ro
+      - ./initdb/10-venture-db.sql:/docker-entrypoint-initdb.d/10-venture-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studio"]
+      interval: 10s
+      retries: 10
+    # Ingen port mot internet.
+
+  paperclip:
+    image: ghcr.io/paperclipai/paperclip:latest
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PAPERCLIP_HOME: /paperclip
+      PAPERCLIP_DEPLOYMENT_MODE: authenticated
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: public
+      PAPERCLIP_PUBLIC_URL: https://${STUDIO_HOST:?saknas}
+      DATABASE_URL: postgres://studio:${POSTGRES_PASSWORD}@postgres:5432/paperclip
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?saknas}
+      PAPERCLIP_AGENT_JWT_SECRET: ${PAPERCLIP_AGENT_JWT_SECRET:?saknas}
+      PAPERCLIP_TOOL_ACTION_SIGNING_SECRET: ${PAPERCLIP_TOOL_ACTION_SIGNING_SECRET:?saknas}
+      # Claude Code (Builder) via OpenRouter, aldrig via konsumentprenumeration.
+      ANTHROPIC_BASE_URL: https://openrouter.ai/api
+      ANTHROPIC_AUTH_TOKEN: ${OPENROUTER_KEY_BUILDER:-}
+      ANTHROPIC_API_KEY: ""
+    volumes:
+      - ./data/paperclip:/paperclip
+    expose:
+      - "3100"
+
+  caddy:
+    image: caddy:2
+    restart: always
+    depends_on: [paperclip]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      STUDIO_HOST: ${STUDIO_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/caddy:/data

@@ -1,0 +1,4 @@
+{$STUDIO_HOST} {
+	encode gzip
+	reverse_proxy paperclip:3100
+}
