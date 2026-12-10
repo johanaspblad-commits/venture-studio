@@ -26,7 +26,7 @@ def file_entry(path, content, perm="0644"):
     return {"path": path, "permissions": perm, "content": content}
 
 pub = op("item", "get", "Studio server SSH", "--vault", VAULT, "--fields", "public_key")
-deploy_key = op("item", "get", "Studio deploy key (GitHub read)", "--vault", VAULT, "--fields", "private_key", "--reveal", "--ssh-format", "openssh")
+deploy_key = op("read", f"op://{VAULT}/Studio deploy key (GitHub read)/private key?ssh-format=openssh")
 host = os.environ.get("STUDIO_HOST", "")  # t.ex. studio.exempel.se; tomt = <ip>.sslip.io
 caddy_hash = pathlib.Path(sys.argv[1]).read_text().strip()  # bcrypt-hash av dashboard-lösenordet
 caddy_user = op("item", "get", "Studio dashboard (Caddy)", "--vault", VAULT, "--fields", "username")
