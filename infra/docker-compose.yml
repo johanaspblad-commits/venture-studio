@@ -53,6 +53,9 @@ services:
       - "443:443"
     environment:
       STUDIO_HOST: ${STUDIO_HOST}
+      CADDY_AUTH_USER: ${CADDY_AUTH_USER:?saknas}
+      CADDY_AUTH_HASH: ${CADDY_AUTH_HASH:?saknas}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./status:/srv/status:ro
       - ./data/caddy:/data

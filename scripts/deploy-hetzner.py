@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Skapar studioservern hos Hetzner (CX23, hel1; LOCATION=fsn1 om hel1 är fullt) med cloud-init.
+Hemligheter hämtas från 1Password ("Studio Infra") och skickas bara till servern via user_data.
+Kräver HCLOUD_TOKEN, OP_SERVICE_ACCOUNT_TOKEN och op CLI."""
+import json, os, pathlib, subprocess, sys, urllib.error, urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+VAULT = "Studio Infra"
+NAME = os.environ.get("SERVER_NAME", "studio-1")
+
+def op(*args):
+    return subprocess.run(["op", *args], check=True, capture_output=True, text=True).stdout.strip()
+
+def api(method, path, body=None):
+    req = urllib.request.Request("https://api.hetzner.cloud/v1" + path, method=method,
+        data=json.dumps(body).encode() if body else None,
+        headers={"Authorization": "Bearer " + os.environ["HCLOUD_TOKEN"], "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Hetzner {e.code}: {e.read().decode()[:500]}")
+
+def file_entry(path, content, perm="0644"):
+    return {"path": path, "permissions": perm, "content": content}
+
+pub = op("item", "get", "Studio server SSH", "--vault", VAULT, "--fields", "public_key")
+builder = op("item", "get", "OpenRouter builder", "--vault", VAULT, "--fields", "credential", "--reveal")
+caddy_hash = pathlib.Path(sys.argv[1]).read_text().strip()  # bcrypt-hash av dashboard-lösenordet
+caddy_user = op("item", "get", "Studio dashboard (Caddy)", "--vault", VAULT, "--fields", "username")
+
+files = [
+    file_entry("/opt/studio/infra/docker-compose.yml", (ROOT/"infra/docker-compose.yml").read_text()),
+    file_entry("/opt/studio/infra/Caddyfile", (ROOT/"infra/Caddyfile").read_text()),
+    file_entry("/opt/studio/infra/initdb/10-venture-db.sql", (ROOT/"infra/initdb/10-venture-db.sql").read_text()),
+    file_entry("/opt/studio/infra/bootstrap.sh", (ROOT/"infra/bootstrap.sh").read_text(), "0755"),
+    file_entry("/opt/studio/venture-module/schema.sql", (ROOT/"venture-module/schema.sql").read_text()),
+    file_entry("/etc/studio/builder.key", builder, "0600"),
+    file_entry("/etc/studio/caddy.hash", caddy_hash, "0600"),
+    file_entry("/etc/studio/caddy.user", caddy_user, "0600"),
+]
+cloud = {
+    "package_update": True, "package_upgrade": True,
+    "packages": ["docker.io", "docker-compose-v2", "ufw", "unattended-upgrades", "fail2ban"],
+    "users": [{"name": "studio", "groups": ["docker", "sudo"], "shell": "/bin/bash",
+               "sudo": "ALL=(ALL) NOPASSWD:ALL", "ssh_authorized_keys": [pub]}],
+    "ssh_pwauth": False, "disable_root": True,
+    "write_files": files,
+    "runcmd": [
+        "ufw default deny incoming", "ufw allow 22/tcp", "ufw allow 80/tcp", "ufw allow 443/tcp",
+        "ufw --force enable", "systemctl enable --now docker fail2ban",
+        "bash /opt/studio/infra/bootstrap.sh > /var/log/studio-bootstrap.log 2>&1",
+        "shred -u /etc/studio/builder.key || true",
+    ],
+}
+user_data = "#cloud-config\n" + json.dumps(cloud)  # JSON är giltig YAML
+
+keys = api("GET", "/ssh_keys?name=studio-server")["ssh_keys"]
+key_id = keys[0]["id"] if keys else api("POST", "/ssh_keys", {"name": "studio-server", "public_key": pub})["ssh_key"]["id"]
+res = api("POST", "/servers", {"name": NAME, "server_type": "cx23", "location": os.environ.get("LOCATION", "hel1"), "image": "ubuntu-24.04",
+    "ssh_keys": [key_id], "user_data": user_data, "labels": {"project": "venture-studio"},
+    "public_net": {"enable_ipv4": True, "enable_ipv6": True}})
+s = res["server"]
+print(json.dumps({"id": s["id"], "ip": s["public_net"]["ipv4"]["ip"], "status": s["status"]}))
