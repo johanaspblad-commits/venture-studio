@@ -2,8 +2,8 @@
 """Skriver rollinstruktionerna i agents/*.md (plus _gemensamt.md) till varje agents AGENTS.md i Paperclip."""
 import json, os, pathlib, subprocess, sys, urllib.error, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = os.environ.get("PAPERCLIP_URL", "https://91-107-210-160.sslip.io")
-CID = os.environ.get("PAPERCLIP_COMPANY_ID", "9af3002d-ee4a-45d6-a959-c7cb726ad524")
+BASE = os.environ.get("PAPERCLIP_URL", "https://studio.aspblad.site")
+CID = os.environ.get("PAPERCLIP_COMPANY_ID", "55300b80-976b-45fa-a57c-2751483e1c39")
 TOKEN = subprocess.run(["op", "item", "get", "Paperclip board API key (Claude)", "--vault", "Studio Infra",
     "--fields", "credential", "--reveal"], check=True, capture_output=True, text=True).stdout.strip()
 def api(method, path, body=None):

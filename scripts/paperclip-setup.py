@@ -4,7 +4,7 @@ Nycklar hämtas från 1Password och lagras som krypterade företagshemligheter i
 Agenterna startar med heartbeat AV: de arbetar bara när de får en uppgift eller väcks."""
 import json, os, subprocess, sys, urllib.error, urllib.request
 
-BASE = os.environ.get("PAPERCLIP_URL", "https://91-107-210-160.sslip.io")
+BASE = os.environ.get("PAPERCLIP_URL", "https://studio.aspblad.site")
 VAULT = "Studio Infra"
 
 def op(*a):
