@@ -36,10 +36,7 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?saknas}
       PAPERCLIP_AGENT_JWT_SECRET: ${PAPERCLIP_AGENT_JWT_SECRET:?saknas}
       PAPERCLIP_TOOL_ACTION_SIGNING_SECRET: ${PAPERCLIP_TOOL_ACTION_SIGNING_SECRET:?saknas}
-      # Claude Code (Builder) via OpenRouter, aldrig via konsumentprenumeration.
-      ANTHROPIC_BASE_URL: https://openrouter.ai/api
-      ANTHROPIC_AUTH_TOKEN: ${OPENROUTER_KEY_BUILDER:-}
-      ANTHROPIC_API_KEY: ""
+      # AI-nycklar sätts per agent som krypterade hemligheter i Paperclip (OpenRouter, aldrig konsumentprenumeration).
     volumes:
       - ./data/paperclip:/paperclip
     expose:

@@ -4,8 +4,23 @@
 set -euo pipefail
 cd /opt/studio/infra
 IP=$(curl -fsS http://169.254.169.254/hetzner/v1/metadata/public-ipv4)
-HOST="${IP//./-}.sslip.io"
-if [ ! -f .env ]; then
+HOST=$(cat /etc/studio/host 2>/dev/null || echo "${IP//./-}.sslip.io")
+# Beständig lagring: data och .env ligger på Hetzner-volymen och överlever ombyggnad.
+VOL=""
+for i in $(seq 1 60); do VOL=$(ls -d /mnt/HC_Volume_* 2>/dev/null | head -1 || true); [ -n "$VOL" ] && mountpoint -q "$VOL" && break; sleep 5; done
+if [ -n "$VOL" ]; then
+  mkdir -p "$VOL/data"
+  [ -e data ] && [ ! -L data ] && rm -rf data
+  ln -sfn "$VOL/data" data
+  [ -f .env ] && [ ! -L .env ] && rm -f .env
+  ln -sfn "$VOL/env" .env
+  ENVFILE="$VOL/env"
+else
+  ENVFILE=.env
+fi
+if [ -f "$ENVFILE" ]; then
+  sed -i "s/^STUDIO_HOST=.*/STUDIO_HOST=$HOST/" "$ENVFILE"
+else
   umask 077
   {
     echo "STUDIO_HOST=$HOST"
@@ -13,12 +28,11 @@ if [ ! -f .env ]; then
     echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)"
     echo "PAPERCLIP_AGENT_JWT_SECRET=$(openssl rand -hex 32)"
     echo "PAPERCLIP_TOOL_ACTION_SIGNING_SECRET=$(openssl rand -hex 32)"
-    echo "OPENROUTER_KEY_BUILDER=$(cat /etc/studio/builder.key)"
     echo "CADDY_AUTH_USER=$(cat /etc/studio/caddy.user)"
     echo "CADDY_AUTH_HASH='$(cat /etc/studio/caddy.hash)'"
-  } > .env
+  } > "$ENVFILE"
 fi
-mkdir -p data/paperclip status && chown -R 1000:1000 data/paperclip
+mkdir -p data/paperclip data/postgres data/caddy status && chown -R 1000:1000 data/paperclip
 echo "pulling $(date -Is)" > status/state.txt
 docker compose pull -q
 docker compose up -d

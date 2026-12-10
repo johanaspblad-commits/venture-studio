@@ -26,7 +26,8 @@ def file_entry(path, content, perm="0644"):
     return {"path": path, "permissions": perm, "content": content}
 
 pub = op("item", "get", "Studio server SSH", "--vault", VAULT, "--fields", "public_key")
-builder = op("item", "get", "OpenRouter builder", "--vault", VAULT, "--fields", "credential", "--reveal")
+deploy_key = op("item", "get", "Studio deploy key (GitHub read)", "--vault", VAULT, "--fields", "private_key", "--reveal", "--ssh-format", "openssh")
+host = os.environ.get("STUDIO_HOST", "")  # t.ex. studio.exempel.se; tomt = <ip>.sslip.io
 caddy_hash = pathlib.Path(sys.argv[1]).read_text().strip()  # bcrypt-hash av dashboard-lösenordet
 caddy_user = op("item", "get", "Studio dashboard (Caddy)", "--vault", VAULT, "--fields", "username")
 
@@ -36,13 +37,19 @@ files = [
     file_entry("/opt/studio/infra/initdb/10-venture-db.sql", (ROOT/"infra/initdb/10-venture-db.sql").read_text()),
     file_entry("/opt/studio/infra/bootstrap.sh", (ROOT/"infra/bootstrap.sh").read_text(), "0755"),
     file_entry("/opt/studio/venture-module/schema.sql", (ROOT/"venture-module/schema.sql").read_text()),
-    file_entry("/etc/studio/builder.key", builder, "0600"),
+    file_entry("/opt/studio/infra/update.sh", (ROOT/"infra/update.sh").read_text(), "0755"),
+    file_entry("/etc/studio/deploy_key", deploy_key.strip() + "\n", "0600"),
+    file_entry("/etc/systemd/system/studio-update.service",
+        "[Unit]\nDescription=Studio: hamta och starta senaste versionen\n[Service]\nType=oneshot\nExecStart=/opt/studio/infra/update.sh\n"),
+    file_entry("/etc/systemd/system/studio-update.timer",
+        "[Unit]\nDescription=Studio: uppdatering var 5:e minut\n[Timer]\nOnBootSec=10min\nOnUnitActiveSec=5min\n[Install]\nWantedBy=timers.target\n"),
+] + ([file_entry("/etc/studio/host", host)] if host else []) + [
     file_entry("/etc/studio/caddy.hash", caddy_hash, "0600"),
     file_entry("/etc/studio/caddy.user", caddy_user, "0600"),
 ]
 cloud = {
     "package_update": True, "package_upgrade": True,
-    "packages": ["docker.io", "docker-compose-v2", "ufw", "unattended-upgrades", "fail2ban"],
+    "packages": ["docker.io", "docker-compose-v2", "ufw", "unattended-upgrades", "fail2ban", "git", "rsync"],
     "users": [{"name": "studio", "groups": ["docker", "sudo"], "shell": "/bin/bash",
                "sudo": "ALL=(ALL) NOPASSWD:ALL", "ssh_authorized_keys": [pub]}],
     "ssh_pwauth": False, "disable_root": True,
@@ -51,14 +58,19 @@ cloud = {
         "ufw default deny incoming", "ufw allow 22/tcp", "ufw allow 80/tcp", "ufw allow 443/tcp",
         "ufw --force enable", "systemctl enable --now docker fail2ban",
         "bash /opt/studio/infra/bootstrap.sh > /var/log/studio-bootstrap.log 2>&1",
-        "shred -u /etc/studio/builder.key || true",
+        "systemctl daemon-reload", "systemctl enable --now studio-update.timer",
     ],
 }
 user_data = "#cloud-config\n" + json.dumps(cloud)  # JSON är giltig YAML
 
 keys = api("GET", "/ssh_keys?name=studio-server")["ssh_keys"]
 key_id = keys[0]["id"] if keys else api("POST", "/ssh_keys", {"name": "studio-server", "public_key": pub})["ssh_key"]["id"]
-res = api("POST", "/servers", {"name": NAME, "server_type": "cx23", "location": os.environ.get("LOCATION", "hel1"), "image": "ubuntu-24.04",
+# Beständig volym (10 GB) som överlever ombyggnad av servern.
+loc = os.environ.get("LOCATION", "hel1")
+vols = api("GET", "/volumes?name=studio-data")["volumes"]
+vol_id = vols[0]["id"] if vols else api("POST", "/volumes", {"name": "studio-data", "size": 10, "location": loc,
+    "format": "ext4", "labels": {"project": "venture-studio"}})["volume"]["id"]
+res = api("POST", "/servers", {"volumes": [vol_id], "automount": True, "name": NAME, "server_type": "cx23", "location": loc, "image": "ubuntu-24.04",
     "ssh_keys": [key_id], "user_data": user_data, "labels": {"project": "venture-studio"},
     "public_net": {"enable_ipv4": True, "enable_ipv6": True,
                    **({"ipv4": int(os.environ["PRIMARY_IP_ID"])} if os.environ.get("PRIMARY_IP_ID") else {})}})
