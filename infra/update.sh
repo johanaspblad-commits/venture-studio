@@ -12,7 +12,7 @@ if [ ! -d "$SRC/.git" ]; then
   git clone -q --depth 1 git@github.com:johanaspblad-commits/venture-studio.git "$SRC"
 else
   git -C "$SRC" fetch -q --depth 1 origin main
-  [ "$(git -C "$SRC" rev-parse HEAD)" = "$(git -C "$SRC" rev-parse origin/main)" ] && [ -f /opt/studio/.deployed ] && exit 0
+  [ "$(git -C "$SRC" rev-parse HEAD)" = "$(git -C "$SRC" rev-parse origin/main)" ] && [ -f /opt/studio/.deployed-v2 ] && exit 0
   git -C "$SRC" reset -q --hard origin/main
 fi
 rsync -a --exclude data --exclude .env --exclude status "$SRC/infra/" /opt/studio/infra/
@@ -35,7 +35,7 @@ for f in $(ls /opt/studio/venture-module/migrations/*.sql | sort); do
   fi
 done
 docker compose restart venture-api >/dev/null
-git -C "$SRC" rev-parse HEAD > /opt/studio/.deployed
-{ echo "deployed $(cat /opt/studio/.deployed) $(date -Is)"; docker compose ps --format '{{.Service}} {{.State}} {{.Health}}';
-  echo "migreringar: $(psql -tAc 'select string_agg(name, \' \') from schema_migration')"; } > /opt/studio/infra/status/deploy.txt
+git -C "$SRC" rev-parse HEAD > /opt/studio/.deployed-v2
+{ echo "deployed $(cat /opt/studio/.deployed-v2) $(date -Is)"; docker compose ps --format '{{.Service}} {{.State}} {{.Health}}';
+  echo "migreringar: $(psql -tAc "select string_agg(name, ' ') from schema_migration")"; } > /opt/studio/infra/status/deploy.txt
 docker compose logs --tail 30 venture-api > /opt/studio/infra/status/venture-api.log 2>&1 || true
