@@ -14,6 +14,22 @@ fi
 rsync -a --exclude data --exclude .env --exclude status "$SRC/infra/" /opt/studio/infra/
 rsync -a "$SRC/venture-module/" /opt/studio/venture-module/
 chmod +x /opt/studio/infra/*.sh
-cd /opt/studio/infra && docker compose up -d --remove-orphans
+cd /opt/studio/infra
+mkdir -p /opt/studio/overview && rsync -a --delete "$SRC/overview/" /opt/studio/overview/
+# Lösenord för venture-API:t skapas en gång och sparas i .env på volymen.
+grep -q '^VENTURE_DB_PASSWORD=' .env || echo "VENTURE_DB_PASSWORD=$(openssl rand -hex 24)" >> .env
+docker compose up -d --remove-orphans
+# Databasmigreringar för venture-modulen, var och en körs en gång.
+PW=$(grep '^VENTURE_DB_PASSWORD=' .env | cut -d= -f2)
+psql() { docker compose exec -T postgres psql -U studio -d venture -v ON_ERROR_STOP=1 -q "$@"; }
+for i in $(seq 1 30); do psql -c 'select 1' >/dev/null 2>&1 && break; sleep 2; done
+psql -c "CREATE TABLE IF NOT EXISTS schema_migration (name text PRIMARY KEY, applied_at timestamptz DEFAULT now())"
+for f in $(ls /opt/studio/venture-module/migrations/*.sql | sort); do
+  n=$(basename "$f")
+  if [ -z "$(psql -tAc "SELECT 1 FROM schema_migration WHERE name='$n'")" ]; then
+    psql -v pw="$PW" -f "/venture-migrations/$n" && psql -c "INSERT INTO schema_migration(name) VALUES ('$n')"
+  fi
+done
+docker compose restart venture-api >/dev/null
 git -C "$SRC" rev-parse HEAD > /opt/studio/.deployed
 echo "deployed $(cat /opt/studio/.deployed) $(date -Is)" > /opt/studio/infra/status/deploy.txt

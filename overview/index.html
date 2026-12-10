@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studion – översikt</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1b; --muted:#6b6a66; --line:#e4e2dc; --accent:#2f5d50; --warn:#b5621b; --bad:#a8322d; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161614; --card:#1f1f1c; --ink:#ecebe6; --muted:#9c9a93; --line:#33322e; --accent:#7fb8a6; --warn:#e0a068; --bad:#e07a74; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom: 24px; }
+  h1 { font-size: 26px; margin:0; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  section { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .big { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  table { width:100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td, th { text-align:left; padding: 7px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 500; color: var(--muted); font-size: 13px; }
+  td.num, th.num { text-align: right; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 4px; min-width: 80px; }
+  .bar > span { display:block; height:100%; background: var(--accent); }
+  .bar.warn > span { background: var(--warn); } .bar.bad > span { background: var(--bad); }
+  .pill { display:inline-block; padding: 1px 8px; border-radius: 999px; border:1px solid var(--line); font-size: 12px; }
+  .empty { color: var(--muted); padding: 8px 0; }
+  .err { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Studion – översikt</h1>
+      <div class="muted" id="updated">Hämtar…</div>
+    </div>
+    <div><a href="/">Öppna Paperclip och prata med VD:n →</a></div>
+  </header>
+
+  <div class="grid">
+    <section><h2>Väntar på dig</h2><div class="big" id="pendingCount">–</div><div class="muted">beslut i kön</div></section>
+    <section><h2>Budget använd</h2><div class="big" id="budgetUsed">–</div><div class="muted" id="budgetOf"></div></section>
+    <section><h2>Verksamheter</h2><div class="big" id="ventureCount">–</div><div class="muted">aktiva</div></section>
+  </div>
+
+  <section><h2>Beslut som väntar på dig</h2><div id="pending"></div></section>
+  <section><h2>Verksamheter</h2><div id="ventures"></div></section>
+  <section><h2>Budget</h2><div id="budget"></div></section>
+  <section><h2>Senaste händelser</h2><div id="events"></div></section>
+</main>
+<script>
+const STEP = { discovery:'Upptäckt', validation:'Validering', investment_decision:'Investeringsbeslut', resource_preparation:'Förberedelse',
+  development:'Utveckling', quality_assurance:'Kvalitetssäkring', launch:'Lansering', operations:'Drift', evaluation:'Utvärdering', portfolio_decision:'Portföljbeslut' };
+const CAT = { start:'Pilotverksamhet', development:'Utveckling', marketing:'Marknadsföring', operations:'Drift (server, 1Password, domän)', ai:'AI', test:'Test', reserve:'Reserv (bara Johan)' };
+const kr = n => new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 0 }).format(Number(n || 0)) + ' kr';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const when = t => new Date(t).toLocaleString('sv-SE', { dateStyle:'short', timeStyle:'short' });
+async function get(path) { const r = await fetch('/venture-api/' + path, { credentials: 'same-origin' }); if (!r.ok) throw new Error(path + ': ' + r.status); return r.json(); }
+function table(rows, cols) {
+  if (!rows.length) return '<div class="empty">Inget just nu.</div>';
+  return '<table><tr>' + cols.map(c => `<th class="${c.num ? 'num' : ''}">${c.h}</th>`).join('') + '</tr>' +
+    rows.map(r => '<tr>' + cols.map(c => `<td class="${c.num ? 'num' : ''}">${c.f(r)}</td>`).join('') + '</tr>').join('') + '</table>';
+}
+async function load() {
+  try {
+    const [pending, ventures, budget, events] = await Promise.all([
+      get('overview_pending'), get('venture?order=created_at.desc'), get('overview_budget'), get('event?order=at.desc&limit=12')]);
+    document.getElementById('pendingCount').textContent = pending.length;
+    const cap = budget.reduce((s, b) => s + Number(b.cap_sek), 0), used = budget.reduce((s, b) => s + Number(b.used_sek), 0);
+    document.getElementById('budgetUsed').textContent = kr(used);
+    document.getElementById('budgetOf').textContent = 'av ' + kr(cap) + ' för piloten';
+    document.getElementById('ventureCount').textContent = ventures.filter(v => v.status === 'active').length;
+    document.getElementById('pending').innerHTML = table(pending, [
+      { h:'Gäller', f:r => esc(r.owner) }, { h:'Förslag', f:r => esc(r.proposal) + (r.recommendation ? `<div class="muted">Rekommendation: ${esc(r.recommendation)}</div>` : '') },
+      { h:'Belopp', num:true, f:r => r.amount_sek ? kr(r.amount_sek) : '–' }, { h:'Sedan', f:r => when(r.created_at) }]) +
+      (pending.length ? '<p class="muted">Svara VD:n i Paperclip, så uppdateras listan.</p>' : '');
+    document.getElementById('ventures').innerHTML = table(ventures, [
+      { h:'Namn', f:r => esc(r.name) }, { h:'Steg', f:r => `<span class="pill">${esc(STEP[r.step] || r.step)}</span>` },
+      { h:'Läge', f:r => r.mode === 'supervised' ? 'Övervakad' : 'Självgående' }, { h:'Status', f:r => esc(r.status) }]);
+    document.getElementById('budget').innerHTML = table(budget, [
+      { h:'Post', f:r => esc(CAT[r.category] || r.category) + (r.agent ? ` <span class="muted">(${esc(r.agent)})</span>` : '') + (r.owner !== 'Studion' ? ` <span class="muted">· ${esc(r.owner)}</span>` : '') },
+      { h:'Använt', num:true, f:r => { const p = Number(r.used_pct || 0); return kr(r.used_sek) + `<div class="bar ${p >= 90 ? 'bad' : p >= 70 ? 'warn' : ''}"><span style="width:${Math.min(p,100)}%"></span></div>`; } },
+      { h:'Tak', num:true, f:r => kr(r.cap_sek) }]);
+    document.getElementById('events').innerHTML = table(events, [
+      { h:'När', f:r => when(r.at) }, { h:'Vem', f:r => esc(r.actor) }, { h:'Vad', f:r => esc(r.payload?.note || r.kind) }]);
+    document.getElementById('updated').textContent = 'Uppdaterad ' + new Date().toLocaleTimeString('sv-SE', { timeStyle:'short' });
+  } catch (e) { document.getElementById('updated').innerHTML = '<span class="err">Kunde inte hämta data (' + esc(e.message) + ')</span>'; }
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>

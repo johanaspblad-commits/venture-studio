@@ -7,3 +7,15 @@
 - Hemligheter: skriv aldrig ut nycklar eller lösenord i kommentarer, filer eller loggar. Be VD:n om en åtkomst om något saknas.
 - Livscykeln för en verksamhet: upptäckt, validering, investeringsbeslut, resursförberedelse, utveckling, kvalitetssäkring, lansering, drift, utvärdering, portföljbeslut. Ett steg är klart först när kvalitetsgrinden för steget är passerad.
 - Avsluta varje körning med en kort kommentar: vad du gjorde, resultat, nästa steg, och om något väntar på någon annan.
+
+## Venture-databasen (studions sanning om verksamheter, budget och beslut)
+Nås inifrån servern på `http://venture-api:3000` (PostgREST, JSON). Exempel:
+- Läs: `curl -s http://venture-api:3000/venture` · `.../overview_budget` · `.../overview_pending` · `.../tool`
+- Skapa: `curl -s -X POST http://venture-api:3000/event -H 'Content-Type: application/json' -H 'Prefer: return=representation' -d '{"actor":"ceo","kind":"note","payload":{"note":"..."}}'`
+- Ändra: `curl -s -X PATCH 'http://venture-api:3000/venture?id=eq.<id>' -H 'Content-Type: application/json' -d '{"step":"validation"}'`
+Regler:
+- Logga varje viktig händelse (nytt steg, beslut, kostnad, lansering) i tabellen `event` med en kort svensk `payload.note`. Johan ser den i sin översikt på /oversikt.
+- Ny verksamhet: VD:n skapar raden i `venture` (step `discovery`) och en `investment_thesis`.
+- Beslut som kräver Johan: VD:n skapar `decision` + `approval` (status `pending`) OCH en godkännandebegäran i Paperclip. När Johan svarat uppdaterar VD:n båda.
+- Kostnader: Controller lägger in `cost_event` mot rätt `budget` (belopp i SEK, kurs 1 USD = 10,36 kr om inget annat anges).
+- Radera aldrig rader. Rätta med en ny rad eller PATCH.

@@ -13,6 +13,7 @@ services:
       - ./data/postgres:/var/lib/postgresql/data
       - ../venture-module/schema.sql:/docker-entrypoint-initdb.d/20-venture.sql:ro
       - ./initdb/10-venture-db.sql:/docker-entrypoint-initdb.d/10-venture-db.sql:ro
+      - ../venture-module/migrations:/venture-migrations:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U studio"]
       interval: 10s
@@ -42,6 +43,22 @@ services:
     expose:
       - "3100"
 
+  # Venture-modulens API (PostgREST). Bara internt: agenter når http://venture-api:3000,
+  # Johan via Caddy under /venture-api/ bakom lösenordsskyddet.
+  venture-api:
+    image: postgrest/postgrest:v12.2.12
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: postgres://venture_auth:${VENTURE_DB_PASSWORD:-unset}@postgres:5432/venture
+      PGRST_DB_ANON_ROLE: venture_api
+      PGRST_DB_SCHEMAS: public
+      PGRST_OPENAPI_SERVER_PROXY_URI: http://venture-api:3000
+    expose:
+      - "3000"
+
   caddy:
     image: caddy:2
     restart: always
@@ -56,4 +73,5 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./status:/srv/status:ro
+      - ../overview:/srv/overview:ro
       - ./data/caddy:/data

@@ -12,6 +12,14 @@
 		basic_auth {
 			{$CADDY_AUTH_USER} {$CADDY_AUTH_HASH}
 		}
+		handle_path /venture-api/* {
+			reverse_proxy venture-api:3000
+		}
+		redir /oversikt /oversikt/
+		handle_path /oversikt/* {
+			root * /srv/overview
+			file_server
+		}
 		handle_path /studio-status/* {
 			root * /srv/status
 			file_server
