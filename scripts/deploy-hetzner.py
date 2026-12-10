@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Skapar studioservern hos Hetzner (CX23, hel1; LOCATION=fsn1 om hel1 är fullt) med cloud-init.
 Hemligheter hämtas från 1Password ("Studio Infra") och skickas bara till servern via user_data.
+PRIMARY_IP_ID återanvänder en befintlig IPv4 (samma adress efter ombyggnad).
 Kräver HCLOUD_TOKEN, OP_SERVICE_ACCOUNT_TOKEN och op CLI."""
 import json, os, pathlib, subprocess, sys, urllib.error, urllib.request
 
@@ -59,6 +60,7 @@ keys = api("GET", "/ssh_keys?name=studio-server")["ssh_keys"]
 key_id = keys[0]["id"] if keys else api("POST", "/ssh_keys", {"name": "studio-server", "public_key": pub})["ssh_key"]["id"]
 res = api("POST", "/servers", {"name": NAME, "server_type": "cx23", "location": os.environ.get("LOCATION", "hel1"), "image": "ubuntu-24.04",
     "ssh_keys": [key_id], "user_data": user_data, "labels": {"project": "venture-studio"},
-    "public_net": {"enable_ipv4": True, "enable_ipv6": True}})
+    "public_net": {"enable_ipv4": True, "enable_ipv6": True,
+                   **({"ipv4": int(os.environ["PRIMARY_IP_ID"])} if os.environ.get("PRIMARY_IP_ID") else {})}})
 s = res["server"]
 print(json.dumps({"id": s["id"], "ip": s["public_net"]["ipv4"]["ip"], "status": s["status"]}))

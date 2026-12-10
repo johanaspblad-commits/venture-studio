@@ -19,13 +19,19 @@ if [ ! -f .env ]; then
   } > .env
 fi
 mkdir -p data/paperclip status && chown -R 1000:1000 data/paperclip
-echo "starting $(date -Is)" > status/state.txt
+echo "pulling $(date -Is)" > status/state.txt
 docker compose pull -q
 docker compose up -d
-for i in $(seq 1 120); do
-  url=$(docker compose logs paperclip 2>&1 | grep -oE 'https?://[^ ]*board-claim[^ ]*' | tail -1 || true)
-  if [ -n "$url" ]; then echo "$url" > status/claim.txt; break; fi
+status() { { echo "$1 $(date -Is)"; docker compose ps --format '{{.Service}} {{.State}} {{.Health}}'; } > status/state.txt; }
+status starting
+for i in $(seq 1 60); do
+  if docker compose exec -T paperclip node -e "fetch('http://127.0.0.1:3100/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then break; fi
   sleep 10
 done
-{ echo "up $(date -Is)"; docker compose ps --format '{{.Service}} {{.State}} {{.Health}}'; } > status/state.txt
+# Engångsinbjudan för första administratören (authenticated/public kräver CLI-vägen).
+out=$(docker compose exec -T paperclip bash -lc 'timeout 120s npx --yes paperclipai@latest auth bootstrap-ceo --data-dir "$PAPERCLIP_HOME" --base-url "$PAPERCLIP_PUBLIC_URL"' 2>&1 || true)
+echo "$out" > status/bootstrap-ceo.log
+url=$(echo "$out" | grep -oE 'https?://[^[:space:]]*/invite/pcp_bootstrap_[[:alnum:]]*' | tail -1 || true)
+[ -n "$url" ] && echo "$url" > status/claim.txt
+status up
 docker compose logs --tail 200 paperclip > status/paperclip.log 2>&1 || true
