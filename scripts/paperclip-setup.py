@@ -24,7 +24,9 @@ def api(method, path, body=None):
         sys.exit(f"{method} {path} -> {e.code}: {e.read().decode()[:800]}")
 
 COMPANY = "AI Venture Studio"
-SONNET, HAIKU = "anthropic/claude-sonnet-5.5", "anthropic/claude-haiku-5.5"
+# Anthropics egna modell-id: OpenRouter tar emot dem, och Claude Code räknar då rätt kostnad
+# (med "anthropic/..." gissade Claude Code ett för högt pris, så Paperclips budgetstopp slog till för tidigt).
+SONNET, HAIKU = "claude-sonnet-5-5", "claude-haiku-5-5"
 # namn, roll, titel, modell, månadstak USD (= OpenRouter-nyckelns tak), förmågor
 AGENTS = [
     ("CEO", "ceo", "VD och Johans enda samtalspartner", SONNET, 6,
@@ -83,6 +85,8 @@ for name, role, title, model, usd, caps in AGENTS:
     if name != "CEO":
         body["reportsTo"] = ids["CEO"]
     if name in existing:
+        # Sänk aldrig en budget som Johan har höjt via godkännande.
+        body["budgetMonthlyCents"] = max(body["budgetMonthlyCents"], existing[name].get("budgetMonthlyCents") or 0)
         a = api("PATCH", f"/api/agents/{existing[name]['id']}", {k: v for k, v in body.items() if k != "adapterType"})
     else:
         a = api("POST", f"/api/companies/{cid}/agents", body)
