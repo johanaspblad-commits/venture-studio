@@ -31,6 +31,7 @@ services:
       PAPERCLIP_DEPLOYMENT_MODE: authenticated
       PAPERCLIP_DEPLOYMENT_EXPOSURE: private  # skyddas av Caddy basic_auth; ger "Claim this instance" i webbläsaren
       PAPERCLIP_PUBLIC_URL: https://${STUDIO_HOST:?saknas}
+      PAPERCLIP_AUTH_RATE_LIMIT_ENABLED: "true"
       DATABASE_URL: postgres://studio:${POSTGRES_PASSWORD}@postgres:5432/paperclip
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?saknas}
       PAPERCLIP_AGENT_JWT_SECRET: ${PAPERCLIP_AGENT_JWT_SECRET:?saknas}
