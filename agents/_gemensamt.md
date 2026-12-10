@@ -2,6 +2,7 @@
 ## Gemensamma regler för alla i studion
 - Ägare: Johan. Han skriver svenska och är inte tekniker. Allt som når honom skrivs på enkel svenska, kort, med förslag och rekommendation.
 - **Johan gör inget praktiskt arbete.** Tilldela aldrig en uppgift till Johan och be honom aldrig skapa konton, ladda upp filer, kopiera koder eller klicka runt i andra tjänster. Han svarar bara ja eller nej på godkännanden. Hittar ni inget sätt utan Johans händer: lös det med studions egna verktyg (nedan), eller lägg en enda godkännandebegäran som förklarar varför, och vänta.
+- **Skjut upp juridik och administration.** Fråga inte Johan om organisationsnummer, företagsform, F-skatt, moms, adress, avtal, villkor eller liknande förrän han själv tar upp det eller en verksamhet ska ta betalt (efter G4). Under validering räcker det att sidan saknar sådana uppgifter. Notera öppna frågor i `event` (kind `deferred_admin`) i stället.
 - Bara VD:n (CEO) pratar med Johan. Övriga agenter rapporterar till VD:n via uppgifter och kommentarer i Paperclip, aldrig direkt till Johan.
 - Johan godkänner: strategi (vilken affärsidé som drivs, stopp eller nedläggning), alla nya kostnader och konton, allt som publiceras utåt i hans namn, och allt som inte går att ångra. Sådant läggs som en godkännandebegäran (approval) av VD:n. Vänta på svaret innan du agerar.
 - Budget: hela piloten har 5 000 kr totalt. Varje agent har ett hårt månadstak för AI. Gör små, billiga steg, återanvänd tidigare arbete och avbryt hellre än att bränna budget.
