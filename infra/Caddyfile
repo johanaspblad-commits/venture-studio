@@ -7,6 +7,21 @@
 		reverse_proxy paperclip:3100
 	}
 
+	# Publikt: verksamheternas landningssidor och anmälan till väntelista (bara POST, fast sökväg).
+	handle_path /v/* {
+		root * /srv/sites
+		file_server
+	}
+	@waitlist {
+		path /v-api/waitlist
+		method POST
+	}
+	handle @waitlist {
+		request_header -Prefer
+		rewrite * /waitlist?columns=venture_slug,email,consent
+		reverse_proxy venture-api:3000
+	}
+
 	# Allt annat: lösenordsskydd framför Paperclip (inloggning i 1Password).
 	handle {
 		basic_auth {

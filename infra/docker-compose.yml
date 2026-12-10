@@ -40,6 +40,7 @@ services:
       # AI-nycklar sätts per agent som krypterade hemligheter i Paperclip (OpenRouter, aldrig konsumentprenumeration).
     volumes:
       - ./data/paperclip:/paperclip
+      - ./data/sites:/paperclip/sites
     expose:
       - "3100"
 
@@ -74,4 +75,5 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./status:/srv/status:ro
       - ../overview:/srv/overview:ro
+      - ./data/sites:/srv/sites:ro
       - ./data/caddy:/data

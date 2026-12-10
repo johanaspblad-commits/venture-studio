@@ -22,6 +22,7 @@ cd /opt/studio/infra
 mkdir -p /opt/studio/overview && rsync -a --delete "$SRC/overview/" /opt/studio/overview/
 # Lösenord för venture-API:t skapas en gång och sparas i .env på volymen.
 grep -q '^VENTURE_DB_PASSWORD=' .env || echo "VENTURE_DB_PASSWORD=$(openssl rand -hex 24)" >> .env
+mkdir -p data/sites && chown 1000:1000 data/sites
 docker compose up -d --remove-orphans
 # Databasmigreringar för venture-modulen, var och en körs en gång.
 PW=$(grep '^VENTURE_DB_PASSWORD=' .env | cut -d= -f2)

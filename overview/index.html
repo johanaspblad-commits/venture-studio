@@ -48,6 +48,7 @@
 
   <section><h2>Beslut som väntar på dig</h2><div id="pending"></div></section>
   <section><h2>Verksamheter</h2><div id="ventures"></div></section>
+  <section><h2>Väntelistor</h2><div id="waitlists"></div></section>
   <section><h2>Budget</h2><div id="budget"></div></section>
   <section><h2>Senaste händelser</h2><div id="events"></div></section>
 </main>
@@ -68,6 +69,9 @@ async function load() {
   try {
     const [pending, ventures, budget, events] = await Promise.all([
       get('overview_pending'), get('venture?order=created_at.desc'), get('overview_budget'), get('event?order=at.desc&limit=12')]);
+    const wl = await get('waitlist_count').catch(() => []);
+    document.getElementById('waitlists').innerHTML = table(wl, [
+      { h:'Sida', f:r => `<a href="/v/${esc(r.venture_slug)}/">${esc(r.venture_slug)}</a>` }, { h:'Anmälda', num:true, f:r => r.signups }, { h:'Senaste', f:r => when(r.latest) }]);
     document.getElementById('pendingCount').textContent = pending.length;
     const cap = budget.reduce((s, b) => s + Number(b.cap_sek), 0), used = budget.reduce((s, b) => s + Number(b.used_sek), 0);
     document.getElementById('budgetUsed').textContent = kr(used);

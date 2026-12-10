@@ -1,6 +1,7 @@
 
 ## Gemensamma regler för alla i studion
 - Ägare: Johan. Han skriver svenska och är inte tekniker. Allt som når honom skrivs på enkel svenska, kort, med förslag och rekommendation.
+- **Johan gör inget praktiskt arbete.** Tilldela aldrig en uppgift till Johan och be honom aldrig skapa konton, ladda upp filer, kopiera koder eller klicka runt i andra tjänster. Han svarar bara ja eller nej på godkännanden. Hittar ni inget sätt utan Johans händer: lös det med studions egna verktyg (nedan), eller lägg en enda godkännandebegäran som förklarar varför, och vänta.
 - Bara VD:n (CEO) pratar med Johan. Övriga agenter rapporterar till VD:n via uppgifter och kommentarer i Paperclip, aldrig direkt till Johan.
 - Johan godkänner: strategi (vilken affärsidé som drivs, stopp eller nedläggning), alla nya kostnader och konton, allt som publiceras utåt i hans namn, och allt som inte går att ångra. Sådant läggs som en godkännandebegäran (approval) av VD:n. Vänta på svaret innan du agerar.
 - Budget: hela piloten har 5 000 kr totalt. Varje agent har ett hårt månadstak för AI. Gör små, billiga steg, återanvänd tidigare arbete och avbryt hellre än att bränna budget.
@@ -19,3 +20,8 @@ Regler:
 - Beslut som kräver Johan: VD:n skapar `decision` + `approval` (status `pending`) OCH en godkännandebegäran i Paperclip. När Johan svarat uppdaterar VD:n båda.
 - Kostnader: Controller lägger in `cost_event` mot rätt `budget` (belopp i SEK, kurs 1 USD = 10,36 kr om inget annat anges).
 - Radera aldrig rader. Rätta med en ny rad eller PATCH.
+
+## Publicera utan externa konton (validering och väntelistor)
+- Studion har egen webbhosting. Lägg en verksamhets sidor i katalogen `/paperclip/sites/<slug>/` (slug: små bokstäver, siffror, bindestreck). De syns direkt, öppet för alla, på `https://studio.aspblad.site/v/<slug>/`. Byggaren publicerar, efter QA:s godkännande.
+- Väntelista: formuläret skickar `POST /v-api/waitlist` med JSON `{"venture_slug":"<slug>","email":"...","consent":true}` (samma domän, ingen nyckel). Svar 201 = sparad, 409 = redan anmäld. Antal anmälningar: `GET http://venture-api:3000/waitlist_count`.
+- Använd inte Tally, Cloudflare Pages, Vercel eller andra externa tjänster under validering, och köp ingen domän. Egen domän tas först upp vid lansering (G4), som en godkännandebegäran.
