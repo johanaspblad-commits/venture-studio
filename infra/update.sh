@@ -2,6 +2,10 @@
 # Körs var 5:e minut av systemd (studio-update.timer). Hämtar main från GitHub med en läs-nyckel
 # och startar om tjänsterna om infra eller venture-modulen ändrats. Data och .env rörs aldrig.
 set -euo pipefail
+# Kör från en kopia, eftersom skriptet skriver över sig självt under rsync.
+if [ "${STUDIO_UPDATE_COPY:-}" != 1 ]; then
+  cp "$0" /tmp/studio-update.sh && STUDIO_UPDATE_COPY=1 exec bash /tmp/studio-update.sh "$@"
+fi
 SRC=/opt/studio-src
 export GIT_SSH_COMMAND="ssh -i /etc/studio/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
 if [ ! -d "$SRC/.git" ]; then
@@ -32,4 +36,6 @@ for f in $(ls /opt/studio/venture-module/migrations/*.sql | sort); do
 done
 docker compose restart venture-api >/dev/null
 git -C "$SRC" rev-parse HEAD > /opt/studio/.deployed
-echo "deployed $(cat /opt/studio/.deployed) $(date -Is)" > /opt/studio/infra/status/deploy.txt
+{ echo "deployed $(cat /opt/studio/.deployed) $(date -Is)"; docker compose ps --format '{{.Service}} {{.State}} {{.Health}}';
+  echo "migreringar: $(psql -tAc 'select string_agg(name, \' \') from schema_migration')"; } > /opt/studio/infra/status/deploy.txt
+docker compose logs --tail 30 venture-api > /opt/studio/infra/status/venture-api.log 2>&1 || true
