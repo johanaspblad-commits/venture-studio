@@ -29,7 +29,7 @@ services:
       HOST: 0.0.0.0
       PAPERCLIP_HOME: /paperclip
       PAPERCLIP_DEPLOYMENT_MODE: authenticated
-      PAPERCLIP_DEPLOYMENT_EXPOSURE: public
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: private  # skyddas av Caddy basic_auth; ger "Claim this instance" i webbläsaren
       PAPERCLIP_PUBLIC_URL: https://${STUDIO_HOST:?saknas}
       DATABASE_URL: postgres://studio:${POSTGRES_PASSWORD}@postgres:5432/paperclip
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?saknas}

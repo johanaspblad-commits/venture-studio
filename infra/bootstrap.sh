@@ -28,10 +28,6 @@ for i in $(seq 1 60); do
   if docker compose exec -T paperclip node -e "fetch('http://127.0.0.1:3100/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then break; fi
   sleep 10
 done
-# Engångsinbjudan för första administratören (authenticated/public kräver CLI-vägen).
-out=$(docker compose exec -T paperclip bash -lc 'timeout 120s npx --yes paperclipai@latest auth bootstrap-ceo --data-dir "$PAPERCLIP_HOME" --base-url "$PAPERCLIP_PUBLIC_URL"' 2>&1 || true)
-echo "$out" > status/bootstrap-ceo.log
-url=$(echo "$out" | grep -oE 'https?://[^[:space:]]*/invite/pcp_bootstrap_[[:alnum:]]*' | tail -1 || true)
-[ -n "$url" ] && echo "$url" > status/claim.txt
+# Första administratören tas över i webbläsaren ("Claim this instance") bakom basic_auth.
 status up
 docker compose logs --tail 200 paperclip > status/paperclip.log 2>&1 || true
