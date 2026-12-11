@@ -4,9 +4,9 @@ Allt i den här mappen är förslag som väntar på Johans ja. Ingenting här l�
 
 | Steg | Innehåll | Status |
 |---|---|---|
-| 0 | `00-tes-och-gemensamma-regler.md` | Godkänt med ändringar 2026-12-11, ej installerat |
+| 0 | `00-tesen-personalhandbok.md` (Tesen/Personalhandbok) | Godkänt med ändringar 2026-12-11, ej installerat |
 | 1 | `strateg/roll.md` + `strateg/skills/` (Idéjakt, Poängsättning, Testdesign) | Godkänt med ändringar 2026-12-11, ej installerat |
-| 2 | VD | Ej påbörjad |
+| 2 | `vd/roll.md` + `vd/skills/` (Urval och plan, Beslutsrapport, Styrning via svar, Nattlig genomgång, Varningar och nödstopp) | Utkast, väntar på ja |
 | 3 | Byggare | Ej påbörjad |
 | 4 | Tillväxt | Ej påbörjad |
 | 5 | QA | Ej påbörjad |
@@ -17,6 +17,8 @@ Allt i den här mappen är förslag som väntar på Johans ja. Ingenting här l�
 - [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) `startup-idea-validator`, `business-idea-validator` (MIT): lånat poängkort, "stärk idén först", svagaste antagandet, billigt test först. Inte lånat: vallgrav och marknadsstorlek, väntelista som standardtest.
 - vasilyu1983/startup-idea-validation: bara sammanfattningen var läsbar (repot gick inte att hämta). Lånat principen att stoppregler sätts innan testet.
 - alpoxdev/hypercore `startup-validator`: finns inte längre i repot. Inget lånat.
+
+- [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) `decision-memo`, `async-decision-memo`, `board-pre-read`, `agent-kill-switch-plan` (MIT): underlag för VD:ns skills.
 
 ## Kvar att bygga efter ja
 - Tabellerna `idea` (idébank) och `learning` (lärdomsbank) i venture-databasen.

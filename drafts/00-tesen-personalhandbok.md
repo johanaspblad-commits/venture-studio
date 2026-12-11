@@ -1,4 +1,4 @@
-# Tes och gemensamma regler (UTKAST, ej installerat)
+# Tesen/Personalhandbok (UTKAST, ej installerat)
 
 > Status: godkänt i stort av Johan 2026-12-11, med ändringar. Ännu inte installerat. Ersätter `agents/_gemensamt.md` först efter hans ja.
 > Alla sex agenter läser det här dokumentet före sina egna instruktioner.

@@ -3,7 +3,7 @@
 **Syfte:** jämföra idéer ärligt och på samma sätt, så att bara de bästa når VD:n.
 
 ## Steg 1. Fasta krav (ja eller nej)
-Gå igenom tesens sju fasta krav. Ett enda nej betyder att idén stryks, oavsett hur bra den verkar. Skriv vilket krav som fälldes.
+Gå igenom de sju fasta kraven i Tesen/Personalhandbok. Ett enda nej betyder att idén stryks, oavsett hur bra den verkar. Skriv vilket krav som fälldes.
 
 ## Steg 2. Stärk idén först
 Skriv två meningar om den starkaste möjliga versionen av idén. Det tvingar fram en rättvis bedömning innan du letar fel.
