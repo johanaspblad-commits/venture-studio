@@ -14,11 +14,12 @@
 3. **Plats och kanal:** var säljs den, och hur hittar köparna den? Välj efter var just de här köparna redan letar.
 4. **Pris:** utgå från vad konkurrenterna tar och vad kunderna betalar i dag. Skriv varför.
 5. **Testtid:** normalt 30 dagar, kortare om möjligt.
-6. **Budgettak:** allt inräknat (AI, annonser, avgifter). Normalt högst 500 kr.
-7. **Lyckat:** en siffra för sålda exemplar (eller intäkt) som betyder "fortsätt och förbättra".
-8. **Stopp:** en siffra som betyder "lägg ned". Mellan stopp och lyckat: en enda justering får göras, sedan nytt beslut.
-9. **Tidig varning:** en kontroll halvvägs, till exempel "noll köp efter 15 dagar trots X besök", som gör att testet avbryts tidigt och sparar pengar.
-10. **Det här behöver Johan starta:** vilka konton som krävs (till exempel säljkonto på en marknadsplats, Chrome Web Store-utvecklarkonto, Stripe), ungefär hur lång tid det tar, och vad som redan finns. Står det "inget nytt" är allt på plats.
+6. **Föreslaget budgettak:** allt inräknat (AI, annonser, avgifter), uppdelat per post. Det är ett förslag: Johan godkänner beloppet i beslutsrapporten, och ingen krona spenderas innan dess.
+7. **Kostnadsvarning:** allt i testet som kan driva kostnader, med värsta fall i kronor (annonser med klickpris, prenumerationer som förnyas automatiskt, avgifter per försäljning). Finns inget sådant: "inga rörliga kostnader".
+8. **Lyckat:** en siffra för sålda exemplar (eller intäkt) som betyder "fortsätt och förbättra".
+9. **Stopp:** en siffra som betyder "lägg ned". Mellan stopp och lyckat: en enda justering inom godkänd budget, sedan nytt beslut.
+10. **Tidig varning:** en kontroll halvvägs, till exempel "noll köp efter 15 dagar trots X besök", som gör att testet avbryts tidigt och sparar pengar.
+11. **Det här behöver Johan starta:** vilka konton och kort som krävs (till exempel säljkonto på en marknadsplats, Chrome Web Store-utvecklarkonto, Stripe), ungefär hur lång tid det tar, och vad som redan finns. Står det "inget nytt" är allt på plats.
 
 ## Exempel på hur testet skiljer sig mellan idéer
 - *Mall där osäkerheten är om folk betalar alls:* lägg ut den direkt på en marknadsplats där köparna redan söker, med ett gratis smakprov. Mät köp.
@@ -28,7 +29,7 @@
 Exemplen visar tänket, inte mallar att kopiera.
 
 ## Siffror för lyckat och stopp
-Utgå från budgettaket: testet ska som minst visa en väg till att tjäna tillbaka sin kostnad. Exempel: budgettak 400 kr och pris 149 kr ger att runt 3 sålda täcker kostnaden. Stopp sätts nära den nivån, lyckat klart över. Skriv uträkningen.
+Utgå från det föreslagna budgettaket: testet ska som minst visa en väg till att tjäna tillbaka sin kostnad. Exempel: budgettak 400 kr och pris 149 kr ger att runt 3 sålda täcker kostnaden. Stopp sätts nära den nivån, lyckat klart över. Skriv uträkningen.
 
 ## Undvik
 - Att föreslå månader av byggande som test.

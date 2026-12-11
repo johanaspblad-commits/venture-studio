@@ -33,7 +33,7 @@ Skriv två meningar om den starkaste möjliga versionen av idén. Det tvingar fr
 - **20–26:** Föreslå bara om veckan saknar bättre idéer, och skriv vilka villkor som måste hålla.
 - **Under 20:** Spara i idébanken som "vilande" med skälet.
 
-Jämför alltid med de idéer som redan ligger i idébanken. De tre bästa totalt lämnas till VD:n, inte bara de bästa från veckan.
+Jämför alltid med de idéer som redan ligger i idébanken. Alla idéer på minst 27 poäng lämnas till VD:n, sorterade efter poäng, och minst tre varje vecka.
 
 ## Kalibrering
 När ett test är klart: jämför poängen med verklig försäljning. Gav en rad fel signal flera gånger, notera det i lärdomsbanken och föreslå en ändrad vikt till VD:n.

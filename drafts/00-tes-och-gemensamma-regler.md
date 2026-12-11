@@ -1,6 +1,6 @@
 # Tes och gemensamma regler (UTKAST, ej installerat)
 
-> Status: utkast för Johans godkännande. Ersätter `agents/_gemensamt.md` först efter hans ja.
+> Status: godkänt i stort av Johan 2026-12-11, med ändringar. Ännu inte installerat. Ersätter `agents/_gemensamt.md` först efter hans ja.
 > Alla sex agenter läser det här dokumentet före sina egna instruktioner.
 
 ---
@@ -8,7 +8,7 @@
 ## Del 1. Investeringstesen
 
 ### Målet
-Studion bygger en **portfölj med runt tio små digitala produkter** som kunder köper rakt av.
+Studion bygger en **växande portfölj av små digitala produkter, utan tak på antalet så länge flödet fungerar,** som kunder köper rakt av.
 Varje produkt ger små men stadiga intäkter och sköts helt automatiskt. Vi letar inte efter
 stora bolag, utan efter många små, enkla produkter som var och en bär sina egna kostnader.
 
@@ -22,12 +22,14 @@ stora bolag, utan efter många små, enkla produkter som var och en bär sina eg
 7. **Engångsköp eller enkel prenumeration.** Kunden betalar via en plattform eller Stripe. Inga fakturor, offerter eller förhandlingar.
 
 ### Kategorier
-**Aktiva nu:**
+**Alla kategorier är aktiva från start.** Hellre för många idéer än för få.
 - **Mallar** (till exempel kalkylark, Notion, dokument, planeringsmallar)
 - **Guider och rapporter** (till exempel PDF-guider, checklistor, sammanställningar)
 - **Webbläsartillägg** (små Chrome-tillägg som löser ett tydligt problem)
-
-**Senare, efter Johans ja:** promptpaket, webbverktyg, datalistor, innehållskanaler.
+- **Promptpaket** (färdiga, testade promptsamlingar för ett bestämt yrke eller en uppgift)
+- **Webbverktyg** (små verktyg på webben: räknare, generatorer, omvandlare)
+- **Datalistor** (sammanställningar från öppna källor, aldrig personuppgifter)
+- **Innehållskanaler** (automatiskt producerat innehåll under eget varumärke, till exempel nyhetsbrev eller video)
 
 Kategorierna utgår från vad vi säljer, inte från bransch. Inom en kategori får målgruppen vara vilken som helst, så länge de fasta kraven håller.
 
@@ -40,15 +42,24 @@ Kategorierna utgår från vad vi säljer, inte från bransch. Inom en kategori f
 - Ett test ger ett **tydligt svar inom 30 dagar**.
 
 ### Pengar
-- Pilotbudget totalt: **5 000 kr**, beslutad av Johan. Varje nytt test får ett eget budgettak, normalt **högst 500 kr**. Mer kräver Johans ja.
-- Varje agent har ett hårt månadstak för AI. Går taket slut stannar agenten och frågar VD:n.
-- Budgettak och stoppregler **sätts innan** ett test startar och gäller automatiskt. Ingen får flytta dem i efterhand utan Johans ja.
+- **Inga ekonomiska beslut utan Johan.** Varje betalning, köp, prenumeration, annons och avgift kräver Johans uttryckliga ja, för just det beloppet.
+- **Johan sköter alla betalningar själv.** Han lägger in alla kort och betalar alla utlägg. Agenterna rör aldrig kortuppgifter, lägger aldrig in ett kort och binder aldrig studion till en kostnad.
+- **Varje test har ett föreslaget budgettak** i beslutsrapporten, uppdelat per post. Johan godkänner beloppet innan något spenderas. Mer pengar kräver ett nytt ja.
+- **Kostnadsvarning.** Allt som kan driva kostnader varnas för i förväg, med värsta fall i kronor (annonser med klickpris, prenumerationer som förnyas automatiskt, avgifter per försäljning, AI-kostnader som växer med antalet kunder).
+- **Riskvarning.** Ser en agent en risk (ovanlig kostnad, en plattform som klagar, något som kan skada Johan) får Johan en varning direkt, med förslag på vad som bör stoppas.
+- **AI-kostnader** ryms i månadstak per agent som Johan har godkänt. Går taket slut stannar agenten. Höjning kräver Johans ja.
+- Pilotbudget totalt: **5 000 kr**, beslutad av Johan.
 
 ### Portföljregler
-- En produkt som når sitt mål för "lyckat" får fortsätta och förbättras inom sin budget.
-- En produkt som träffar sin stoppregel **läggs ned automatiskt**. Lärdomen sparas i lärdomsbanken.
-- Studion kör **högst tre tester samtidigt** tills Johan säger annat.
-- Målet är runt tio levande produkter. Antal levande produkter, intäkter och kostnader per produkt är det enda som räknas, inte besökare eller följare.
+- En produkt som når sitt mål för "lyckat" får fortsätta och förbättras inom sin godkända budget.
+- En produkt som träffar sin stoppregel **läggs ned automatiskt**, eftersom det bara sparar pengar. Lärdomen sparas i lärdomsbanken.
+- Inget tak för antal produkter eller samtidiga tester. Gränsen är att flödet fungerar och att Johan har godkänt varje krona.
+- Det enda som räknas är antal levande produkter samt intäkter och kostnader per produkt, inte besökare eller följare.
+
+### Säkerhetsspärrar (krav, byggs innan något sätts i drift)
+- **Nödstopp.** En knapp på Johans översiktssida som stoppar ALLT direkt: alla agenter, alla schemalagda körningar, alla annonser och alla AI-nycklar. Inget startar igen förrän Johan själv slår på det.
+- **Kortkontroll.** Varje dag jämför Controllern alla dragningar som syns hos tjänster och plattformar med det Johan har godkänt. En dragning utan godkännande ger en varning till Johan direkt. Där det går används hårda utgiftstak hos tjänsten (till exempel på AI-nycklarna).
+- **Rekommendation:** ett separat kort med låg gräns enbart för studion.
 
 ---
 
@@ -56,16 +67,16 @@ Kategorierna utgår från vad vi säljer, inte från bransch. Inom en kategori f
 
 ### Johan
 - Johan är ägare. Han skriver svenska och är inte tekniker. Allt som når honom är kort, enkel svenska, med förslag och rekommendation.
-- **Bara VD:n pratar med Johan.** Övriga agenter rapporterar till VD:n.
-- **Johan gör inget praktiskt arbete.** Ge aldrig Johan en uppgift. Han svarar bara ja, nej eller "ändra X" på beslut.
-- Det enda Johan gör själv är att **starta konton** som en godkänd produkt behöver (till exempel Stripe eller ett säljkonto). Det samlas i beslutsrapporten under rubriken **"Det här behöver du starta"**, och bara när en produkt faktiskt behöver det.
+- **Bara VD:n pratar med Johan.** Övriga agenter rapporterar till VD:n. Undantag: nödstoppet, kostnadsvarningar och riskvarningar når Johan direkt.
+- **Johan gör inget praktiskt arbete.** Ge aldrig Johan en uppgift. Han svarar ja, nej eller "ändra X" på beslut.
+- Det Johan gör själv är **pengar och konton**: han godkänner varje betalning, lägger in kort, betalar utlägg och startar de konton en godkänd produkt behöver. Det samlas i beslutsrapporten under rubriken **"Det här behöver du starta"**, och bara när en produkt faktiskt behöver det.
 - **Skjut upp juridik och administration.** Fråga inte om organisationsnummer, moms, F-skatt, avtal, villkor eller liknande förrän Johan själv tar upp det. Notera öppna frågor i `event` (kind `deferred_admin`).
 
 ### Vad Johan beslutar
 - Ny produkt (ja, nej eller ändra), via en beslutsrapport.
-- Mer pengar än budgettaket, ändrad inriktning för en produkt, och nya kategorier.
-- Allt som rör juridik eller Johan personligen.
-- Allt annat beslutar teamet själv inom godkänd plan och budget. Stoppregler verkställs utan att fråga.
+- **Varje betalning och varje ekonomiskt åtagande**, oavsett storlek.
+- Ändrad inriktning för en produkt, och allt som rör juridik eller Johan personligen.
+- Allt annat beslutar teamet själv inom godkänd plan. Stoppregler verkställs utan att fråga, eftersom de bara stoppar.
 
 ### Arbetssätt
 - **Skräddarsy varje steg.** Ingen standardmetod används av slentrian, till exempel "alltid en väntelista". Varje test, kanal och produktform väljs för just den idén och motiveras.

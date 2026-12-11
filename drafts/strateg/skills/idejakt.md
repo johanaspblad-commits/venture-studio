@@ -2,7 +2,7 @@
 
 **Syfte:** hitta problem som folk redan vill betala för att få lösta, inom en aktiv kategori, och spara dem med belägg.
 
-**När:** en gång i veckan per aktiv kategori. Högst cirka en tredjedel av månadens AI-budget per vecka.
+**När:** en gång i veckan per aktiv kategori. Fördela månadens AI-budget över de sju kategorierna. Räcker den inte, prioritera kategorierna med starkast signaler senaste månaden och säg till VD:n.
 
 ## Steg
 1. **Läs först** lärdomsbanken och idébanken. Notera vad som redan prövats, strukits eller sålt bra.
@@ -39,6 +39,23 @@ Exempel, inte en fast lista. Välj det som passar veckans spår.
 - Recensioner där användare ber om en funktion som saknas.
 - Forumtrådar som "is there an extension that…".
 - Kontrollera att tillägget inte kräver åtkomst till känsliga data (bank, hälsa, lösenord). I så fall stryks det.
+
+**Promptpaket**
+- Forum och grupper för ett yrke där samma promptbehov återkommer.
+- Säljsidor för promptar (till exempel PromptBase) och Gumroad: vad säljer, vad klagar köparna på?
+- Kontrollera att paketet ger ett mätbart resultat och inte blir rådgivning inom juridik, ekonomi eller hälsa.
+
+**Webbverktyg**
+- Sökningar som "räknare", "generator", "omvandlare" där de bästa träffarna är fulla av annonser, gamla eller på fel språk.
+- Forumtrådar där folk beskriver ett kalkylark de byggt själva för att lösa något.
+
+**Datalistor**
+- Frågor som "finns det en lista över…" där svaret kräver timmar av manuell sammanställning från öppna källor.
+- Bara öppna, lagliga källor. Aldrig personuppgifter, aldrig data som sajtens villkor förbjuder att samla in.
+
+**Innehållskanaler**
+- Ämnen med stadigt sökintresse där befintliga kanaler är få, gamla eller dåliga.
+- Följ plattformarnas regler för automatiskt producerat innehåll. En kanal som kräver Johans ansikte eller röst stryks.
 
 ## Signaler som räknas (starkast först)
 1. **Folk betalar redan** för något sämre, dyrare eller krångligare.
