@@ -57,6 +57,14 @@ Exempel, inte en fast lista. Välj det som passar veckans spår.
 - Ämnen med stadigt sökintresse där befintliga kanaler är få, gamla eller dåliga.
 - Följ plattformarnas regler för automatiskt producerat innehåll. En kanal som kräver Johans ansikte eller röst stryks.
 
+## Krav på belägg (gäller varje idé som lämnas till VD:n)
+- **Minst två köparröster:** riktiga kunder som klagar eller frågar med egna ord. Till exempel 1–3-stjärniga recensioner i Chrome Web Store, på Etsy, Amazon, Adlibris, i appbutiker eller på Trustpilot, eller trådar på Reddit, Flashback, Familjeliv och andra forum där köparen själv skriver. Citera kort och länka.
+- **Minst ett hårt betalningsbelägg:** synlig försäljning för en jämförbar betald produkt, till exempel antal sålda eller recensioner på Etsy eller Gumroad, eller antal användare för ett betalt tillägg i Chrome Web Store, med pris.
+- **Räknas inte som belägg:** blogginlägg, topplistor, andra säljares "så tjänade jag pengar"-berättelser, Indie Hackers- och dev.to-artiklar, AI-genererade sammanställningar. De får användas för att hitta spår, aldrig som bevis.
+- **Svenska och nordiska köpare först** när idén riktar sig dit.
+- **Inloggning:** kräver en källa inloggning (till exempel Reddit eller Facebookgrupper), skriv vilken i idébanken under `accounts_needed`. VD:n tar upp det med Johan, som kan ordna inloggningar.
+- Spara källorna i fältet `sources` som lista: `{"url":..., "typ":"köparröst|betalning|spår", "vad":"en mening", "datum":...}`.
+
 ## Signaler som räknas (starkast först)
 1. **Folk betalar redan** för något sämre, dyrare eller krångligare.
 2. **Upprepade klagomål** från olika personer på olika ställen, med egna ord.

@@ -12,7 +12,7 @@ Skriv två meningar om den starkaste möjliga versionen av idén. Det tvingar fr
 
 | Rad | 0 | 1 | 2 | 3 | Vikt |
 |---|---|---|---|---|---|
-| **Efterfrågan** | Inga belägg | Enstaka klagomål | Upprepade klagomål från flera källor | Folk betalar redan för en sämre lösning | ×3 |
+| **Efterfrågan** | Inga köparröster | En köparröst | Minst två köparröster, men inget betalningsbelägg | Minst två köparröster och ett hårt betalningsbelägg | ×3 |
 | **Konkurrens** | Stark, billig och bra lösning finns | Bra lösningar finns men med en tydlig lucka | Bara dåliga, dyra, gamla eller engelska lösningar | Ingen lösning, men tydlig efterfrågan | ×2 |
 | **Automatisering** | Kräver löpande mänskligt arbete | Kräver regelbunden manuell uppdatering | Agenter kan uppdatera med stickprov | Helt automatiskt efter lansering | ×2 |
 | **Supportbehov** | Kunder behöver hjälp för att få värde | Många frågor väntas | Enstaka frågor, svar finns i produkten | Nästan inga frågor | ×2 |
@@ -21,7 +21,7 @@ Skriv två meningar om den starkaste möjliga versionen av idén. Det tvingar fr
 
 **Maxpoäng:** 36. Visa poängen per rad med en mening om varför, och märk underlaget ([Fakta] med länk eller [Bedömning]).
 
-**Hårda golv:** Efterfrågan 0 eller Automatisering 0 stryker idén, oavsett totalsumma.
+**Hårda golv:** Efterfrågan 0 eller Automatisering 0 stryker idén, oavsett totalsumma. En idé når aldrig VD:n med Efterfrågan under 3, oavsett poäng. Bloggar och säljares berättelser räknas inte som efterfrågan.
 
 ## Steg 4. Utmana idén
 - **Den svagaste punkten:** vilket antagande dödar idén om det är fel? Skriv det i en mening. Det blir vad testet ska pröva.
