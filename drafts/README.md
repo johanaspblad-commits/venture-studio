@@ -4,8 +4,8 @@ Allt i den här mappen är förslag som väntar på Johans ja. Ingenting här l�
 
 | Steg | Innehåll | Status |
 |---|---|---|
-| 0 | `00-tes-och-gemensamma-regler.md` | Utkast, väntar på ja |
-| 1 | `strateg/roll.md` + `strateg/skills/` (Idéjakt, Poängsättning, Testdesign) | Utkast, väntar på ja |
+| 0 | `00-tes-och-gemensamma-regler.md` | Godkänt med ändringar 2026-12-11, ej installerat |
+| 1 | `strateg/roll.md` + `strateg/skills/` (Idéjakt, Poängsättning, Testdesign) | Godkänt med ändringar 2026-12-11, ej installerat |
 | 2 | VD | Ej påbörjad |
 | 3 | Byggare | Ej påbörjad |
 | 4 | Tillväxt | Ej påbörjad |
@@ -21,3 +21,4 @@ Allt i den här mappen är förslag som väntar på Johans ja. Ingenting här l�
 ## Kvar att bygga efter ja
 - Tabellerna `idea` (idébank) och `learning` (lärdomsbank) i venture-databasen.
 - Veckorutin för Strategen i Paperclip.
+- Nödstopp-knapp på översiktssidan och daglig kortkontroll (krav från Johan).
