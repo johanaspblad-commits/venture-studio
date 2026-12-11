@@ -23,49 +23,47 @@
 **Förbättra, aldrig kopiera.** Vi tar idén om vad som behövs, inte texten, designen, koden, namnet eller varumärket. Vår produkt ska vara gjord från grunden och tydligt bättre på luckan.
 
 ## Källkarta
-Exempel, inte en fast lista. Marknadsplatserna (Etsy, Gumroad, Chrome Web Store, Amazon, Adlibris, appbutiker, PromptBase) är förstahandskällan för bästsäljare och missnöje.
+Exempel, inte en fast lista. Marknadsplatserna är förstahandskällan för bästsäljare och missnöje. **Rotera:** använd minst tre olika marknadsplatser per körning och byt minst en av dem från förra gången i samma kategori. Nordiska marknadsplatser och svenska butiker ska alltid vara med när idén kan rikta sig till svenska köpare.
 
 **Alla kategorier**
-- Forum och grupper där målgruppen pratar: Reddit, Facebookgrupper (öppna), branschforum, Flashback, Quora. Leta efter "finns det någon mall/app/guide för…", "hur gör ni med…", "jag hatar att…".
-- Googles automatiska förslag och "Andra frågar också" för problemord.
-- Google Trends för riktning (växer, stabil, minskar) och säsong.
-- Produkt- och lanseringssajter: Product Hunt, Indie Hackers (folk som delar intäkter).
+- Forum där köparna själva skriver: Reddit, Flashback, Familjeliv, Facebookgrupper (öppna), branschforum, Quora. Leta efter "finns det någon mall/app/guide för…", "hur gör ni med…", "jag hatar att…".
+- Lanserings- och dealsajter: Product Hunt, AppSumo (vad köps, vad klagar köparna på).
+- Recensionssajter: Trustpilot, G2, Capterra.
 
 **Mallar**
-- Etsy och Gumroad: sök "template", "spreadsheet", "planner". Titta på antal recensioner (ungefärligt mått på försäljning), pris, och 1–3-stjärniga recensioner (vad saknas?).
-- Notions och Canvas mallgallerier, samt marknadsplatser för kalkylarksmallar.
+- Etsy, Gumroad, Payhip, Creative Market, Envato (bästsäljare, antal sålda och recensioner, pris, 1–3-stjärniga recensioner).
+- Notions mallgalleri, Canvas mallar, Figma Community, Google Workspace Marketplace, Microsoft Create.
 - Svenska förhållanden som engelska mallar missar (avdrag, regler, datumformat, språk). Kontrollera att idén inte blir rådgivning.
 
 **Guider och rapporter**
-- Upprepade frågor i forum som aldrig får ett samlat svar.
-- Låga betyg på befintliga böcker och guider (Amazon, Adlibris, Gumroad): vad klagar läsarna på?
+- Amazon och Kindle (bästsäljarlistor och recensioner), Adlibris, Bokus, Storytel, Gumroad, Payhip.
+- Upprepade forumfrågor som aldrig får ett samlat svar.
 - Sökningar där de bästa träffarna är gamla, tunna eller på fel språk.
 
 **Webbläsartillägg**
-- Chrome Web Store: tillägg med många användare men lågt betyg, eller som inte uppdaterats på över ett år (folk sitter fast med en dålig lösning).
+- Chrome Web Store, Firefox Add-ons, Microsoft Edge Add-ons, Safari-tillägg i App Store.
+- Tillägg med många användare men lågt betyg, eller som inte uppdaterats på över ett år.
 - Recensioner där användare ber om en funktion som saknas.
-- Forumtrådar som "is there an extension that…".
-- Kontrollera att tillägget inte kräver åtkomst till känsliga data (bank, hälsa, lösenord). I så fall stryks det.
+- Stryk tillägg som kräver åtkomst till känsliga data (bank, hälsa, lösenord).
 
 **Promptpaket**
-- Forum och grupper för ett yrke där samma promptbehov återkommer.
-- Säljsidor för promptar (till exempel PromptBase) och Gumroad: vad säljer, vad klagar köparna på?
+- PromptBase, Gumroad, Etsy, GPT-butiker och yrkesforum där samma promptbehov återkommer.
 - Kontrollera att paketet ger ett mätbart resultat och inte blir rådgivning inom juridik, ekonomi eller hälsa.
 
-**Webbverktyg**
-- Sökningar som "räknare", "generator", "omvandlare" där de bästa träffarna är fulla av annonser, gamla eller på fel språk.
-- Forumtrådar där folk beskriver ett kalkylark de byggt själva för att lösa något.
+**Webbverktyg och appar**
+- Apple App Store och Google Play (bästsäljare i kategorin, 1–3-stjärniga recensioner), WordPress-tillägg (wordpress.org, med installationer och betyg), Shopify App Store, Google Workspace Marketplace, Zapier- och Notion-integrationer.
+- Sökningar som "räknare", "generator", "omvandlare" där träffarna är fulla av annonser, gamla eller på fel språk.
 
 **Datalistor**
-- Frågor som "finns det en lista över…" där svaret kräver timmar av manuell sammanställning från öppna källor.
+- Gumroad, Payhip och nischade listsajter som säljer databaser. Frågor som "finns det en lista över…".
 - Bara öppna, lagliga källor. Aldrig personuppgifter, aldrig data som sajtens villkor förbjuder att samla in.
 
 **Innehållskanaler**
-- Ämnen med stadigt sökintresse där befintliga kanaler är få, gamla eller dåliga.
-- Följ plattformarnas regler för automatiskt producerat innehåll. En kanal som kräver Johans ansikte eller röst stryks.
+- YouTube, TikTok, poddtopplistor (Apple Podcasts, Spotify) och Substack: ämnen med stadigt intresse där kanalerna är få, gamla eller dåliga.
+- En kanal som kräver Johans ansikte eller röst stryks.
 
 ## Krav på belägg (gäller varje idé som lämnas till VD:n)
-- **Minst två köparröster:** riktiga kunder som klagar eller frågar med egna ord. Till exempel 1–3-stjärniga recensioner i Chrome Web Store, på Etsy, Amazon, Adlibris, i appbutiker eller på Trustpilot, eller trådar på Reddit, Flashback, Familjeliv och andra forum där köparen själv skriver. Citera kort och länka.
+- **Minst tre köparröster från minst två olika ställen:** riktiga kunder som klagar eller frågar med egna ord. Till exempel 1–3-stjärniga recensioner i Chrome Web Store, på Etsy, Amazon, Adlibris, i appbutiker eller på Trustpilot, eller trådar på Reddit, Flashback, Familjeliv och andra forum där köparen själv skriver. Citera kort och länka.
 - **Minst ett hårt betalningsbelägg:** synlig försäljning för en jämförbar betald produkt, till exempel antal sålda eller recensioner på Etsy eller Gumroad, eller antal användare för ett betalt tillägg i Chrome Web Store, med pris.
 - **Räknas inte som belägg:** blogginlägg, topplistor, andra säljares "så tjänade jag pengar"-berättelser, Indie Hackers- och dev.to-artiklar, AI-genererade sammanställningar. De får användas för att hitta spår, aldrig som bevis.
 - **Svenska och nordiska köpare först** när idén riktar sig dit.

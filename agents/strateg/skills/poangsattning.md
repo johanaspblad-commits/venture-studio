@@ -12,7 +12,7 @@ Skriv två meningar om den starkaste möjliga versionen av idén. Det tvingar fr
 
 | Rad | 0 | 1 | 2 | 3 | Vikt |
 |---|---|---|---|---|---|
-| **Efterfrågan** (bevisad försäljning hos originalet räknas som betalningsbelägg) | Inga köparröster | En köparröst | Minst två köparröster, men inget betalningsbelägg | Minst två köparröster och ett hårt betalningsbelägg | ×3 |
+| **Efterfrågan** (bevisad försäljning hos originalet räknas som betalningsbelägg) | Inga köparröster | En eller två köparröster | Minst tre köparröster från minst två ställen, men inget betalningsbelägg | Minst tre köparröster från minst två ställen och ett hårt betalningsbelägg | ×3 |
 | **Tydligt bättre** | Vi kan inte bli märkbart bättre än bästsäljaren | Liten förbättring som få märker | Tydlig lucka som flera köpare nämner | Tydlig lucka som många köpare klagar på, och ingen annan har fyllt | ×2 |
 | **Automatisering** | Kräver löpande mänskligt arbete | Kräver regelbunden manuell uppdatering | Agenter kan uppdatera med stickprov | Helt automatiskt efter lansering | ×2 |
 | **Supportbehov** | Kunder behöver hjälp för att få värde | Många frågor väntas | Enstaka frågor, svar finns i produkten | Nästan inga frågor | ×2 |

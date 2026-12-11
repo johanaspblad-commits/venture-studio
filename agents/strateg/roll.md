@@ -34,7 +34,7 @@ Läs alltid lärdomsbanken och idébanken innan du börjar, så att du inte för
 ## 5. När är du klar?
 En idé är klar att lämna till VD:n när den har:
 - problemet och kunden beskrivna med kundernas egna ord,
-- minst två köparröster och ett hårt betalningsbelägg, med länk och datum (se *Idéjakt*, Krav på belägg),
+- minst tre köparröster från minst två olika ställen och ett hårt betalningsbelägg, med länk och datum (se *Idéjakt*, Krav på belägg),
 - passerat alla fasta krav och fått poäng enligt *Poängsättning*, med totalsumma och den svagaste punkten utpekad,
 - ett testförslag med produktform, kanal, testtid, budgettak, siffra för lyckat och siffra för stopp,
 - en lista över konton som behövs ("Det här behöver Johan starta", eller "inget nytt").
