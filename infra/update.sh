@@ -26,11 +26,14 @@ mkdir -p data/sites && chown 1000:1000 data/sites
 # Vaktens hemligheter: krypterade i förrådet med deploy-nyckelns publika del, dekrypteras här. Får aldrig stoppa resten.
 mkdir -p data/vakt && chmod 700 data/vakt
 command -v age >/dev/null || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq age >/dev/null; } || true
-if [ -f "$SRC/infra/secrets/vakt.env.age" ]; then
-  if age -d -i /etc/studio/deploy_key -o data/vakt/vakt.env.new "$SRC/infra/secrets/vakt.env.age" 2>status/vakt-decrypt.txt; then
-    chmod 600 data/vakt/vakt.env.new && mv data/vakt/vakt.env.new data/vakt/vakt.env && echo ok > status/vakt-decrypt.txt
-  fi
-fi
+{
+  echo "age: $(command -v age || echo saknas) $(age --version 2>&1 || true)"
+  echo "nyckel: $(ls -l /etc/studio/deploy_key 2>&1 | awk '{print $1,$3,$5}') $(head -1 /etc/studio/deploy_key 2>&1 | cut -c1-40)"
+  echo "fil: $(ls -l "$SRC/infra/secrets/vakt.env.age" 2>&1 | awk '{print $5}')"
+  if age -d -i /etc/studio/deploy_key -o data/vakt/vakt.env.new "$SRC/infra/secrets/vakt.env.age" 2>&1; then
+    chmod 600 data/vakt/vakt.env.new && mv data/vakt/vakt.env.new data/vakt/vakt.env && echo "dekrypterad ok"
+  else echo "dekryptering misslyckades: $?"; fi
+} > status/vakt-decrypt.txt 2>&1 || true
 docker compose up -d --remove-orphans
 # Databasmigreringar för venture-modulen, var och en körs en gång.
 PW=$(grep '^VENTURE_DB_PASSWORD=' .env | cut -d= -f2)
