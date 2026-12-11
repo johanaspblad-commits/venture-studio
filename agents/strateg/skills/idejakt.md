@@ -1,22 +1,29 @@
 # Skill: Idéjakt
 
-**Syfte:** hitta problem som folk redan vill betala för att få lösta, inom en aktiv kategori, och spara dem med belägg.
+**Syfte:** hitta produkter som redan säljer bra och som vi kan göra tydligt bättre, inom en aktiv kategori, och spara dem med belägg.
+
+**Huvudvinkel: förbättra en beprövad produkt.** I små, lättköpta produkter finns nästan allt redan. Börja därför inte från ett tomt papper. Börja från det som bevisligen säljer, och leta efter vad köparna saknar. Det sparar AI-budget och ger efterfrågan som redan är bevisad.
 
 **När:** varje dag, en kategori i tur och ordning, så att alla sju hinns med varje vecka. Fördela månadens AI-budget över de sju kategorierna. Räcker den inte, prioritera kategorierna med starkast signaler senaste månaden och säg till VD:n.
 
 ## Steg
 1. **Läs först** lärdomsbanken och idébanken. Notera vad som redan prövats, strukits eller sålt bra.
-2. **Välj källor själv** från källkartan nedan. Byt minst en källa varje vecka så att du inte fastnar i samma hörn. Du får lägga till nya källor om du motiverar dem.
-3. **Sök i rundor** (5–8 sökningar per kategori):
-   - Runda 1, brett: vad klagar folk på, vad efterfrågas, vad säljer?
-   - Runda 2, på djupet: följ upp de två eller tre mest lovande spåren.
-   - Runda 3, korskontroll: hitta minst två oberoende källor för samma problem.
-   - Runda 4, verklighetskoll: varför finns det inte redan en bra lösning? Finns den, är den dålig, dyr, engelsk eller övergiven?
-4. **Spara** varje lovande idé i idébanken (fält nedan). Spara även strukna idéer med skälet.
-5. **Poängsätt** enligt skillen *Poängsättning*.
+2. **Hitta bästsäljarna** i kategorin: de mest sålda eller mest använda produkterna på marknadsplatserna i källkartan (antal sålda, recensioner eller användare, och pris). Välj 5–10 stycken. Omvärldsspaningen kan peka ut vilka nischer du ska börja i.
+3. **Gräv i missnöjet:** läs 1–3-stjärniga recensioner, frågor och klagomål på bästsäljarna och liknande produkter. Vad saknas, vad irriterar, vad ber folk om?
+4. **Leta efter luckan.** Typiska luckor:
+   - ingen svensk eller nordisk version, eller fel för svenska förhållanden,
+   - gammal, inte uppdaterad eller övergiven,
+   - saknar en funktion som köparna ber om,
+   - krånglig att använda eller ful,
+   - för dyr för vad den ger.
+5. **Verklighetskoll:** finns redan en bättre version som löser luckan? Då stryks idén. Kan vi bli tydligt bättre på ett sätt köparen märker direkt?
+6. **Spara** varje lovande idé i idébanken (fält nedan) med originalprodukten, dess försäljning och luckan. Spara även strukna idéer med skälet.
+7. **Poängsätt** enligt skillen *Poängsättning*.
+
+**Förbättra, aldrig kopiera.** Vi tar idén om vad som behövs, inte texten, designen, koden, namnet eller varumärket. Vår produkt ska vara gjord från grunden och tydligt bättre på luckan.
 
 ## Källkarta
-Exempel, inte en fast lista. Välj det som passar veckans spår.
+Exempel, inte en fast lista. Marknadsplatserna (Etsy, Gumroad, Chrome Web Store, Amazon, Adlibris, appbutiker, PromptBase) är förstahandskällan för bästsäljare och missnöje.
 
 **Alla kategorier**
 - Forum och grupper där målgruppen pratar: Reddit, Facebookgrupper (öppna), branschforum, Flashback, Quora. Leta efter "finns det någon mall/app/guide för…", "hur gör ni med…", "jag hatar att…".
@@ -81,7 +88,8 @@ Kräver en källa inloggning, be VD:n. VD:n tar upp det i en beslutsrapport om d
 - **Namn** (arbetsnamn) och **kategori**
 - **Problemet** med kundernas egna ord (1–3 korta citat med länk)
 - **Kunden**: vem exakt, och var de finns på nätet
-- **Dagens lösning**: vad de använder nu och vad den kostar
+- **Originalprodukten**: namn, länk, pris och försäljning (sålda, recensioner eller användare)
+- **Luckan**: vad vi gör tydligt bättre, med köparnas egna ord
 - **Källor**: minst tre, med länk och datum
 - **Märkning**: varje viktigt påstående märkt [Fakta], [Uppskattning], [Antagande] eller [Bedömning]
 - **Status**: ny, poängsatt, föreslagen, testas, struken (med skäl)

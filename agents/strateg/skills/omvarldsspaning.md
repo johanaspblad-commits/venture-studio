@@ -2,7 +2,7 @@
 
 **Syfte:** att se var efterfrågan växer innan den syns i recensioner, så att Idéjakten letar på rätt ställen. Spaningen pekar ut var du ska gräva. Beviset kommer fortfarande från köparröster och betalningsbelägg (se *Idéjakt*, Krav på belägg).
 
-**När:** i början av varje körning, högst en fjärdedel av körningens sökningar. Spara fynden i idébanken som spår (`status` = `ny`, `sources.typ` = `spår`).
+**När:** i början av varje körning, kort och lätt, högst en fjärdedel av körningens sökningar. Spara fynden i idébanken som spår (`status` = `ny`, `sources.typ` = `spår`).
 
 ## Var du spanar (gratis källor)
 1. **Vad folk söker på:** Google Trends (stigande sökningar, även för Sverige), Googles automatiska förslag och "Andra frågar också" för problemord som "mall", "hur gör man", "räkna ut", "checklista", "tillägg för".
