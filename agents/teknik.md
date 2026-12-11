@@ -24,6 +24,13 @@ Uppdrag mellan agenter går via uppgifter (issues) i Paperclip, tilldelade rätt
 - Logga viktiga händelser i `event` med `{"actor":"<roll>","kind":"...","payload":{"note":"kort svensk text"}}`. Radera aldrig rader.
 - När Johan godkänt ett belopp: VD:n lägger in det i `approved_spend` med `paperclip_approval_id`. Utan rad där är en kostnad inte godkänd.
 
+## Läsbrowser för webbsidor (`http://browser:3000`)
+Många marknadsplatser (Chrome Web Store, Gumroad, Payhip, appbutiker) laddar innehållet med JavaScript eller visar en samtyckessida, så en vanlig hämtning blir tom. Använd då studions läsbrowser:
+- `curl -s "http://browser:3000/text?url=<URL-kodad adress>"` ger sidans synliga text.
+- `curl -s "http://browser:3000/links?url=<URL-kodad adress>"` ger sidans länkar, en per rad.
+- Lägg till `&wait=3000` om listan laddas långsamt. Svar 429 betyder upptagen: vänta och försök igen.
+Den är gratis. Använd den bara för att läsa öppna sidor, aldrig för att logga in, fylla i formulär eller kringgå en sajts regler. Blockerar en sajt ändå (till exempel 403), notera det och gå vidare.
+
 ## Publicering
 Studions egna sidor läggs i `/paperclip/sites/<slug>/` och syns på `https://studio.aspblad.site/v/<slug>/`. Bara efter QA:s godkännande. Externa plattformar först när Johan startat kontot efter ett ja.
 
