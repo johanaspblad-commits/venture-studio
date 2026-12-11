@@ -16,11 +16,48 @@ async function getBrowser() {
   return browser;
 }
 
+// Reddit: läsinloggning med studions konto (bara läsning, aldrig skriva, rösta eller skicka).
+const fs = require('fs');
+const STATE = '/state/reddit.json';
+let redditLoginNote = 'inte försökt';
+function redditCreds() {
+  try {
+    const env = Object.fromEntries(fs.readFileSync('/secrets/browser.env', 'utf8').split('\n')
+      .filter(l => l.includes('=')).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]));
+    return env.REDDIT_USERNAME && env.REDDIT_PASSWORD ? env : null;
+  } catch { return null; }
+}
+async function redditLogin(b) {
+  const c = redditCreds();
+  if (!c) { redditLoginNote = 'inga uppgifter'; return; }
+  const ctx = await b.newContext({ locale: 'sv-SE', userAgent: UA, viewport: { width: 1366, height: 900 } });
+  const page = await ctx.newPage();
+  try {
+    await page.goto('https://www.reddit.com/login/', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForTimeout(3000);
+    await page.locator('input[name="username"]').first().fill(c.REDDIT_USERNAME, { timeout: 15000 });
+    await page.locator('input[name="password"]').first().fill(c.REDDIT_PASSWORD, { timeout: 15000 });
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(8000);
+    const cookies = await ctx.cookies('https://www.reddit.com');
+    const ok = cookies.some(k => k.name === 'reddit_session' || k.name === 'token_v2' && k.value.length > 200);
+    redditLoginNote = (ok ? 'inloggad' : 'inloggning ej bekräftad') + ', sida: ' + page.url().slice(0, 80);
+    if (ok) await ctx.storageState({ path: STATE });
+  } catch (e) {
+    redditLoginNote = 'fel vid inloggning: ' + String(e.message || e).slice(0, 200);
+  } finally { await ctx.close().catch(() => {}); }
+}
+
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
 async function render(url, mode, waitMs) {
   const b = await getBrowser();
+  const isReddit = /^https?:\/\/([a-z]+\.)?reddit\.com\//.test(url);
+  if (isReddit && !fs.existsSync(STATE) && redditCreds()) await redditLogin(b);
   const ctx = await b.newContext({
+    ...(isReddit && fs.existsSync(STATE) ? { storageState: STATE } : {}),
     locale: 'sv-SE',
-    userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    userAgent: UA,
     viewport: { width: 1366, height: 900 },
   });
   // Tacka nej till Googles samtyckessida (Chrome Web Store, YouTube) så att innehållet visas.
@@ -78,12 +115,13 @@ http.createServer(async (req, res) => {
 
 // Självtest vid start: skriver resultat till /status/browser-test.txt (syns på /studio-status/).
 async function selfTest() {
-  const fs = require('fs');
   const urls = [
     'https://chromewebstore.google.com/detail/session-buddy/edacconmaakjimmfgnblocblbcdcpbko/reviews',
     'https://gumroad.com/discover?query=notion%20template',
     'https://www.etsy.com/search?q=budget%20template',
     'https://wordpress.org/plugins/browse/popular/',
+    'https://old.reddit.com/r/sweden/search?q=mall&restrict_sr=on',
+    'https://www.reddit.com/r/Notion/top/?t=month',
   ];
   let out = 'Självtest ' + new Date().toISOString() + '\n';
   for (const url of urls) {
@@ -92,5 +130,6 @@ async function selfTest() {
       out += '\n=== ' + url + '\n' + t.slice(0, 700) + '\n';
     } catch (e) { out += '\n=== ' + url + '\nFEL ' + String(e.message || e).slice(0, 300) + '\n'; }
   }
+  out += '\nReddit-inloggning: ' + redditLoginNote + '\n';
   try { fs.writeFileSync('/status/browser-test.txt', out); } catch (e) { console.log(out); }
 }

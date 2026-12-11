@@ -85,6 +85,8 @@ services:
       - ./browser:/app/src:ro
       - ./data/browser-npm:/app/node_modules
       - ./status:/status
+      - ./data/browser:/secrets:ro
+      - ./data/browser-state:/state
     command: ["sh", "-c", "[ -d /app/node_modules/playwright-core ] || npm install --no-save --prefix /app playwright-core@1.49.1 >/dev/null; exec node /app/src/server.js"]
     expose:
       - "3000"

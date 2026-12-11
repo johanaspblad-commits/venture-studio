@@ -34,6 +34,11 @@ command -v age >/dev/null || { apt-get update -qq && DEBIAN_FRONTEND=noninteract
     chmod 600 data/vakt/vakt.env.new && mv data/vakt/vakt.env.new data/vakt/vakt.env && echo "dekrypterad ok"
   else echo "dekryptering misslyckades: $?"; fi
 } > status/vakt-decrypt.txt 2>&1 || true
+# Läsbrowserns hemligheter (Reddit, bara läsning), samma metod.
+mkdir -p data/browser && chmod 700 data/browser
+{ age -d -i /etc/studio/deploy_key -o data/browser/browser.env.new "$SRC/infra/secrets/browser.env.age" && chmod 644 data/browser/browser.env.new && mv data/browser/browser.env.new data/browser/browser.env && echo "browser: dekrypterad ok"; } >> status/vakt-decrypt.txt 2>&1 || true
+# Starta om läsbrowsern när dess kod ändrats.
+if ! cmp -s "$SRC/infra/browser/server.js" data/browser/server.js.last; then cp "$SRC/infra/browser/server.js" data/browser/server.js.last; docker compose restart browser >/dev/null 2>&1 || true; fi
 docker compose up -d --remove-orphans
 # Databasmigreringar för venture-modulen, var och en körs en gång.
 PW=$(grep '^VENTURE_DB_PASSWORD=' .env | cut -d= -f2)
