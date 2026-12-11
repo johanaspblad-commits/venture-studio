@@ -75,6 +75,21 @@ services:
       - ./status:/status
     command: ["sh", "-c", "apk add --no-cache postgresql16-client curl jq >/dev/null && exec sh /vakt/vakt.sh"]
 
+  # Läsbrowser för agenterna (infra/browser/server.js): renderar sidor som kräver JavaScript
+  # eller samtycke. Bara internt: http://browser:3000/text?url=...
+  browser:
+    image: mcr.microsoft.com/playwright:v1.49.1-noble
+    restart: always
+    working_dir: /app
+    volumes:
+      - ./browser:/app/src:ro
+      - ./data/browser-npm:/app/node_modules
+      - ./status:/status
+    command: ["sh", "-c", "[ -d /app/node_modules/playwright-core ] || npm install --no-save --prefix /app playwright-core@1.49.1 >/dev/null; exec node /app/src/server.js"]
+    expose:
+      - "3000"
+    mem_limit: 1500m
+
   caddy:
     image: caddy:2
     restart: always
