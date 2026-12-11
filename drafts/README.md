@@ -6,8 +6,8 @@ Allt i den här mappen är förslag som väntar på Johans ja. Ingenting här l�
 |---|---|---|
 | 0 | `00-tesen-personalhandbok.md` (Tesen/Personalhandbok) | Godkänt med ändringar 2026-12-11, ej installerat |
 | 1 | `strateg/roll.md` + `strateg/skills/` (Idéjakt, Poängsättning, Testdesign) | Godkänt med ändringar 2026-12-11, ej installerat |
-| 2 | `vd/roll.md` + `vd/skills/` (Urval och plan, Beslutsrapport, Styrning via svar, Nattlig genomgång, Varningar och nödstopp) | Utkast, väntar på ja |
-| 3 | Byggare | Ej påbörjad |
+| 2 | `vd/roll.md` + `vd/skills/` (Urval och plan, Beslutsrapport, Styrning via svar, Nattlig genomgång, Varningar och nödstopp) | Godkänt 2026-12-11, ej installerat |
+| 3 | `byggare/roll.md` + `byggare/skills/` (Minsta säljbara version, Bygga per produkttyp, Självgranskning, Leverans och underhåll) | Utkast, väntar på ja |
 | 4 | Tillväxt | Ej påbörjad |
 | 5 | QA | Ej påbörjad |
 | 6 | Controller | Ej påbörjad |
@@ -19,6 +19,8 @@ Allt i den här mappen är förslag som väntar på Johans ja. Ingenting här l�
 - alpoxdev/hypercore `startup-validator`: finns inte längre i repot. Inget lånat.
 
 - [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) `decision-memo`, `async-decision-memo`, `board-pre-read`, `agent-kill-switch-plan` (MIT): underlag för VD:ns skills.
+
+- [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) `scope-cutter` (MIT) och Googles [chrome-extensions](https://github.com/GoogleChrome/modern-web-guidance) (Apache 2.0, bara text och kodexempel, inget körbart): underlag för Byggarens skills. Googles skill föreslås installeras oförändrad.
 
 ## Kvar att bygga efter ja
 - Tabellerna `idea` (idébank) och `learning` (lärdomsbank) i venture-databasen.
