@@ -1,0 +1,23 @@
+# Utkast till det nya flödet (inget av detta är installerat)
+
+Allt i den här mappen är förslag som väntar på Johans ja. Ingenting här läses av agenterna eller servern förrän det flyttas till `agents/` efter godkännande.
+
+| Steg | Innehåll | Status |
+|---|---|---|
+| 0 | `00-tes-och-gemensamma-regler.md` | Utkast, väntar på ja |
+| 1 | `strateg/roll.md` + `strateg/skills/` (Idéjakt, Poängsättning, Testdesign) | Utkast, väntar på ja |
+| 2 | VD | Ej påbörjad |
+| 3 | Byggare | Ej påbörjad |
+| 4 | Tillväxt | Ej påbörjad |
+| 5 | QA | Ej påbörjad |
+| 6 | Controller | Ej påbörjad |
+
+## Granskade färdiga skills (lästa i sin helhet, ingen kod körd)
+- [ferdinandobons/startup-skill](https://github.com/ferdinandobons/startup-skill) `startup-design` (MIT): lånat ärlighetsprotokoll, faktamärkning, research i rundor, kundröst- och efterfrågesignaler. Inte lånat: storbolagsfokus (marknadsstorlek i miljarder, varumärkesfaser, kundintervjuer).
+- [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) `startup-idea-validator`, `business-idea-validator` (MIT): lånat poängkort, "stärk idén först", svagaste antagandet, billigt test först. Inte lånat: vallgrav och marknadsstorlek, väntelista som standardtest.
+- vasilyu1983/startup-idea-validation: bara sammanfattningen var läsbar (repot gick inte att hämta). Lånat principen att stoppregler sätts innan testet.
+- alpoxdev/hypercore `startup-validator`: finns inte längre i repot. Inget lånat.
+
+## Kvar att bygga efter ja
+- Tabellerna `idea` (idébank) och `learning` (lärdomsbank) i venture-databasen.
+- Veckorutin för Strategen i Paperclip.
