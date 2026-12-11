@@ -23,8 +23,8 @@ WANT = [
      "Följ din skill Nattlig genomgång, avsnittet Veckosummering. Lägg summeringen som ett kort i Johans inkorg (kind veckosummering)."),
     ("Daglig kortkontroll", ["Daglig kostnadsavstämning"], "Controller", "0 6 * * *",
      "Följ dina skills Daglig kortkontroll och Tak och varningar. Jämför vaktens charge_snapshot och alla kostnader med approved_spend. Avvikelse = larmkort i Johans inkorg."),
-    ("Veckans idéjakt", [], "Strategist", "0 6 * * 1",
-     "Följ dina skills Idéjakt, Poängsättning och Testdesign för alla sju kategorier. Spara i idébanken och lämna veckans idéer till VD:n som en uppgift."),
+    ("Daglig idéjakt", ["Veckans idéjakt"], "Strategist", "0 6 * * *",
+     "Följ dina skills Idéjakt, Poängsättning och Testdesign för EN kategori per körning, i tur och ordning (den som längst inte genomsökts, se idébanken). Spara i idébanken. Lämna idéer som når minst 27 poäng till VD:n som en uppgift."),
 ]
 for title, old, agent, cron, desc in WANT:
     r = next((x for x in routines if x.get("title") in [title] + old), None)
