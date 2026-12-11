@@ -29,11 +29,11 @@ Skriv två meningar om den starkaste möjliga versionen av idén. Det tvingar fr
 - **Röda flaggor:** saker som kan fälla idén. Inga flaggor? Skriv "Inga flaggor".
 
 ## Steg 5. Utlåtande
-- **27–36:** Föreslå till VD:n.
-- **20–26:** Föreslå bara om veckan saknar bättre idéer, och skriv vilka villkor som måste hålla.
+- **24–36:** Föreslå till VD:n (gräns sänkt från 27 av Johan 11 december; kraven på belägg gäller fortfarande).
+- **20–23:** Föreslå bara om veckan saknar bättre idéer, och skriv vilka villkor som måste hålla.
 - **Under 20:** Spara i idébanken som "vilande" med skälet.
 
-Jämför alltid med de idéer som redan ligger i idébanken. Alla idéer på minst 27 poäng lämnas till VD:n, sorterade efter poäng, och minst tre varje vecka.
+Jämför alltid med de idéer som redan ligger i idébanken. Alla idéer på minst 24 poäng lämnas till VD:n, sorterade efter poäng, och minst tre varje vecka.
 
 ## Kalibrering
 När ett test är klart: jämför poängen med verklig försäljning. Gav en rad fel signal flera gånger, notera det i lärdomsbanken och föreslå en ändrad vikt till VD:n.

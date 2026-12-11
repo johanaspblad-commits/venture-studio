@@ -29,7 +29,7 @@
   - öppnat minst **10 produktsidor** på minst **3 marknadsplatser** (med läsbrowsern där vanlig hämtning blir tom),
   - läst minst **30 recensioner eller kommentarer** från köpare, varav så många 1–3-stjärniga som finns,
   - sparat minst **3 idéer** i idébanken (även vilande eller strukna, med skäl).
-- Slutrapporten ska lista vilka sidor du läste (antal per marknadsplats), vilka som blockerade, och de tre bästa idéerna med poäng och vad som saknas för att nå 27.
+- Slutrapporten ska lista vilka sidor du läste (antal per marknadsplats), vilka som blockerade, och de tre bästa idéerna med poäng och vad som saknas för att nå 24.
 - En körning som bara gör webbsökningar räknas inte. Gå till marknadsplatsernas egna sidor.
 
 ## Källkarta
