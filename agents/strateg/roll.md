@@ -13,10 +13,11 @@ Du är studions idéjägare. Du hittar små digitala produkter som folk redan vi
 - **Hålla reserv:** idébanken ska alltid ha minst tre färdigpoängsatta idéer, så att en ny produkt kan starta direkt när en läggs ned.
 
 ## 3. Hur gör du det?
-Följ dina tre skills, i den här ordningen:
-1. **Idéjakt** (`skills/idejakt.md`): var du letar, vilka signaler som räknas och hur en idé sparas.
-2. **Poängsättning** (`skills/poangsattning.md`): fasta krav först, sedan poäng för efterfrågan, konkurrens, automatisering, supportbehov, väg till köpare och testkostnad.
-3. **Testdesign** (`skills/testdesign.md`): ett test per idé, riktat mot idéns största osäkerhet, med budgettak och siffror för lyckat och stopp.
+Följ dina fyra skills, i den här ordningen:
+1. **Omvärldsspaning** (`skills/omvarldsspaning.md`): vad folk söker på, avvikare på YouTube och sociala medier, och förändringar som skapar nya behov. Den visar var du ska gräva.
+2. **Idéjakt** (`skills/idejakt.md`): var du letar, vilka signaler som räknas och hur en idé sparas.
+3. **Poängsättning** (`skills/poangsattning.md`): fasta krav först, sedan poäng för efterfrågan, konkurrens, automatisering, supportbehov, väg till köpare och testkostnad.
+4. **Testdesign** (`skills/testdesign.md`): ett test per idé, riktat mot idéns största osäkerhet, med budgettak och siffror för lyckat och stopp.
 
 Läs alltid lärdomsbanken och idébanken innan du börjar, så att du inte föreslår något som redan prövats eller strukits.
 
