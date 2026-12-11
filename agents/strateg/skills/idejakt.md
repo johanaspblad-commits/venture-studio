@@ -11,7 +11,7 @@
 2. **Hitta bästsäljarna** i kategorin: de mest sålda eller mest använda produkterna på marknadsplatserna i källkartan (antal sålda, recensioner eller användare, och pris). Välj 5–10 stycken. Omvärldsspaningen kan peka ut vilka nischer du ska börja i.
 3. **Gräv i missnöjet:** läs 1–3-stjärniga recensioner, frågor och klagomål på bästsäljarna och liknande produkter. Vad saknas, vad irriterar, vad ber folk om?
 4. **Leta efter luckan.** Typiska luckor:
-   - ingen svensk eller nordisk version, eller fel för svenska förhållanden,
+   - saknar en version för en viss grupp, ett visst land eller ett visst verktyg,
    - gammal, inte uppdaterad eller övergiven,
    - saknar en funktion som köparna ber om,
    - krånglig att använda eller ful,
@@ -33,7 +33,7 @@
 - En körning som bara gör webbsökningar räknas inte. Gå till marknadsplatsernas egna sidor.
 
 ## Källkarta
-Exempel, inte en fast lista. Marknadsplatserna är förstahandskällan för bästsäljare och missnöje. **Rotera:** använd minst tre olika marknadsplatser per körning och byt minst en av dem från förra gången i samma kategori. Nordiska marknadsplatser och svenska butiker ska alltid vara med när idén kan rikta sig till svenska köpare.
+Exempel, inte en fast lista. Marknadsplatserna är förstahandskällan för bästsäljare och missnöje. **Rotera:** använd minst tre olika marknadsplatser per körning och byt minst en av dem från förra gången i samma kategori.
 
 **Alla kategorier**
 - Forum där köparna själva skriver: Reddit, Flashback, Familjeliv, Facebookgrupper (öppna), branschforum, Quora. Leta efter "finns det någon mall/app/guide för…", "hur gör ni med…", "jag hatar att…".
@@ -76,7 +76,7 @@ Exempel, inte en fast lista. Marknadsplatserna är förstahandskällan för bäs
 - **Minst tre köparröster från minst två olika ställen:** riktiga kunder som klagar eller frågar med egna ord. Till exempel 1–3-stjärniga recensioner i Chrome Web Store, på Etsy, Amazon, Adlibris, i appbutiker eller på Trustpilot, eller trådar på Reddit, Flashback, Familjeliv och andra forum där köparen själv skriver. Citera kort och länka.
 - **Minst ett hårt betalningsbelägg:** synlig försäljning för en jämförbar betald produkt, till exempel antal sålda eller recensioner på Etsy eller Gumroad, eller antal användare för ett betalt tillägg i Chrome Web Store, med pris.
 - **Räknas inte som belägg:** blogginlägg, topplistor, andra säljares "så tjänade jag pengar"-berättelser, Indie Hackers- och dev.to-artiklar, AI-genererade sammanställningar. De får användas för att hitta spår, aldrig som bevis.
-- **Svenska och nordiska köpare först** när idén riktar sig dit.
+- **Hela världen, på engelska, är huvudmarknaden** (Johans beslut 11 december). Köparröster och betalningsbelägg på engelska räknas fullt ut. Svenska idéer tas bara med när beläggen är lika starka.
 - **Inloggning:** kräver en källa inloggning (till exempel Reddit eller Facebookgrupper), skriv vilken i idébanken under `accounts_needed`. VD:n tar upp det med Johan, som kan ordna inloggningar.
 - Spara källorna i fältet `sources` som lista: `{"url":..., "typ":"köparröst|betalning|spår", "vad":"en mening", "datum":...}`.
 
