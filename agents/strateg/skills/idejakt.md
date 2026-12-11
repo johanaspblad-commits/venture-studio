@@ -2,7 +2,7 @@
 
 **Syfte:** hitta problem som folk redan vill betala för att få lösta, inom en aktiv kategori, och spara dem med belägg.
 
-**När:** en gång i veckan per aktiv kategori. Fördela månadens AI-budget över de sju kategorierna. Räcker den inte, prioritera kategorierna med starkast signaler senaste månaden och säg till VD:n.
+**När:** varje dag, en kategori i tur och ordning, så att alla sju hinns med varje vecka. Fördela månadens AI-budget över de sju kategorierna. Räcker den inte, prioritera kategorierna med starkast signaler senaste månaden och säg till VD:n.
 
 ## Steg
 1. **Läs först** lärdomsbanken och idébanken. Notera vad som redan prövats, strukits eller sålt bra.
