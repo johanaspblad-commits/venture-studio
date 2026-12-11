@@ -22,6 +22,16 @@
 
 **Förbättra, aldrig kopiera.** Vi tar idén om vad som behövs, inte texten, designen, koden, namnet eller varumärket. Vår produkt ska vara gjord från grunden och tydligt bättre på luckan.
 
+## Minsta arbetsinsats per körning (innan du får ge upp)
+- **Kör den kategori du fått.** Står en kategori i uppgiften eller i en kommentar från Johan, kör just den. Byt aldrig själv.
+- **Läs kommentarerna på uppgiften först** och följ dem.
+- Innan du skriver "ingen idé" måste du ha:
+  - öppnat minst **10 produktsidor** på minst **3 marknadsplatser** (med läsbrowsern där vanlig hämtning blir tom),
+  - läst minst **30 recensioner eller kommentarer** från köpare, varav så många 1–3-stjärniga som finns,
+  - sparat minst **3 idéer** i idébanken (även vilande eller strukna, med skäl).
+- Slutrapporten ska lista vilka sidor du läste (antal per marknadsplats), vilka som blockerade, och de tre bästa idéerna med poäng och vad som saknas för att nå 27.
+- En körning som bara gör webbsökningar räknas inte. Gå till marknadsplatsernas egna sidor.
+
 ## Källkarta
 Exempel, inte en fast lista. Marknadsplatserna är förstahandskällan för bästsäljare och missnöje. **Rotera:** använd minst tre olika marknadsplatser per körning och byt minst en av dem från förra gången i samma kategori. Nordiska marknadsplatser och svenska butiker ska alltid vara med när idén kan rikta sig till svenska köpare.
 
