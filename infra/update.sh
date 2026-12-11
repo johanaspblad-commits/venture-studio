@@ -23,6 +23,14 @@ mkdir -p /opt/studio/overview && rsync -a --delete "$SRC/overview/" /opt/studio/
 # Lösenord för venture-API:t skapas en gång och sparas i .env på volymen.
 grep -q '^VENTURE_DB_PASSWORD=' .env || echo "VENTURE_DB_PASSWORD=$(openssl rand -hex 24)" >> .env
 mkdir -p data/sites && chown 1000:1000 data/sites
+# Vaktens hemligheter: krypterade i förrådet med deploy-nyckelns publika del, dekrypteras här. Får aldrig stoppa resten.
+mkdir -p data/vakt && chmod 700 data/vakt
+command -v age >/dev/null || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq age >/dev/null; } || true
+if [ -f "$SRC/infra/secrets/vakt.env.age" ]; then
+  if age -d -i /etc/studio/deploy_key -o data/vakt/vakt.env.new "$SRC/infra/secrets/vakt.env.age" 2>status/vakt-decrypt.txt; then
+    chmod 600 data/vakt/vakt.env.new && mv data/vakt/vakt.env.new data/vakt/vakt.env && echo ok > status/vakt-decrypt.txt
+  fi
+fi
 docker compose up -d --remove-orphans
 # Databasmigreringar för venture-modulen, var och en körs en gång.
 PW=$(grep '^VENTURE_DB_PASSWORD=' .env | cut -d= -f2)

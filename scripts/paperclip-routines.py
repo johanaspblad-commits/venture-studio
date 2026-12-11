@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Skapar projektet "Studio drift" och de två schemalagda rutinerna (idempotent per titel)."""
+"""Rutinerna för MVP:n (idempotent). Byter namn på gamla rutiner och sätter rätt schema."""
 import json, os, subprocess, sys, urllib.error, urllib.request
 BASE = os.environ.get("PAPERCLIP_URL", "https://studio.aspblad.site")
 CID = os.environ.get("PAPERCLIP_COMPANY_ID", "55300b80-976b-45fa-a57c-2751483e1c39")
-TOKEN = subprocess.run(["op", "item", "get", "Paperclip board API key (Claude)", "--vault", "Studio Infra",
-    "--fields", "credential", "--reveal"], check=True, capture_output=True, text=True).stdout.strip()
+TOKEN = os.environ.get("PAPERCLIP_TOKEN") or subprocess.run(["op", "item", "get", "Paperclip board API key (Claude)", "--vault",
+    "Studio Infra", "--fields", "credential", "--reveal"], check=True, capture_output=True, text=True).stdout.strip()
 def api(method, path, body=None):
     req = urllib.request.Request(BASE + path, method=method, data=json.dumps(body).encode() if body is not None else None,
         headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"})
@@ -13,22 +13,31 @@ def api(method, path, body=None):
     except urllib.error.HTTPError as e: sys.exit(f"{method} {path} -> {e.code}: {e.read().decode()[:600]}")
 lst = lambda r, k: r if isinstance(r, list) else r.get(k, r.get("data", []))
 agents = {a["name"]: a["id"] for a in lst(api("GET", f"/api/companies/{CID}/agents"), "agents")}
-projects = lst(api("GET", f"/api/companies/{CID}/projects"), "projects")
-proj = next((p for p in projects if p.get("name") == "Studio drift"), None) or api("POST", f"/api/companies/{CID}/projects",
-    {"name": "Studio drift", "description": "Studions egen drift: lägesbild, kostnader och underhåll."})
-proj = proj.get("project", proj)
+proj = next(p for p in lst(api("GET", f"/api/companies/{CID}/projects"), "projects") if p.get("name") == "Studio drift")
 routines = lst(api("GET", f"/api/companies/{CID}/routines"), "routines")
+# (titel, gamla titlar, agent, cron Europe/Stockholm, beskrivning)
 WANT = [
-    ("Daglig kostnadsavstämning", "Controller", "0 7 * * *", "Följ instruktionen 'Daglig kostnadsavstämning' i dina rollinstruktioner."),
-    ("Daglig lägesbild", "CEO", "30 7 * * *", "Följ instruktionen 'Daglig lägesbild' i dina rollinstruktioner."),
+    ("Nattlig genomgång", ["Daglig lägesbild"], "CEO", "30 5 * * *",
+     "Följ din skill Nattlig genomgång. Kort lägesbild i event (daily_brief). Kort i Johans inkorg bara om något behöver honom."),
+    ("Veckosummering", [], "CEO", "0 18 * * 0",
+     "Följ din skill Nattlig genomgång, avsnittet Veckosummering. Lägg summeringen som ett kort i Johans inkorg (kind veckosummering)."),
+    ("Daglig kortkontroll", ["Daglig kostnadsavstämning"], "Controller", "0 6 * * *",
+     "Följ dina skills Daglig kortkontroll och Tak och varningar. Jämför vaktens charge_snapshot och alla kostnader med approved_spend. Avvikelse = larmkort i Johans inkorg."),
+    ("Veckans idéjakt", [], "Strategist", "0 6 * * 1",
+     "Följ dina skills Idéjakt, Poängsättning och Testdesign för alla sju kategorier. Spara i idébanken och lämna veckans idéer till VD:n som en uppgift."),
 ]
-for title, agent, cron, desc in WANT:
-    r = next((x for x in routines if x.get("title") == title), None)
-    if not r:
+for title, old, agent, cron, desc in WANT:
+    r = next((x for x in routines if x.get("title") in [title] + old), None)
+    if r:
+        d = api("GET", f"/api/routines/{r['id']}"); d = d.get("routine", d)
+        api("PATCH", f"/api/routines/{r['id']}", {"title": title, "description": desc, "baseRevisionId": d.get("latestRevisionId")})
+        for t in d.get("triggers") or []:
+            if t["kind"] == "schedule" and t.get("cronExpression") != cron:
+                api("PATCH", f"/api/routine-triggers/{t['id']}", {"cronExpression": cron, "timezone": "Europe/Stockholm"})
+    else:
         r = api("POST", f"/api/companies/{CID}/routines", {"title": title, "description": desc, "assigneeAgentId": agents[agent],
             "projectId": proj["id"], "priority": "low", "status": "active", "concurrencyPolicy": "skip_if_active", "catchUpPolicy": "skip_missed"})
         r = r.get("routine", r)
         api("POST", f"/api/routines/{r['id']}/triggers", {"kind": "schedule", "cronExpression": cron, "timezone": "Europe/Stockholm"})
         api("POST", f"/api/routines/{r['id']}/triggers", {"kind": "api"})
     print(title, r["id"])
-print(json.dumps({"projectId": proj["id"]}))

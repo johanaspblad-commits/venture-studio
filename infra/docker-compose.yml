@@ -60,6 +60,21 @@ services:
     expose:
       - "3000"
 
+  # Vakten: nödstopp, omstart och daglig kortkontroll (infra/vakt/vakt.sh). Oberoende av agenterna.
+  vakt:
+    image: alpine:3.20
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./vakt:/vakt:ro
+      - ./data/vakt:/state
+      - ./status:/status
+    command: ["sh", "-c", "apk add --no-cache postgresql16-client curl jq >/dev/null && exec sh /vakt/vakt.sh"]
+
   caddy:
     image: caddy:2
     restart: always
