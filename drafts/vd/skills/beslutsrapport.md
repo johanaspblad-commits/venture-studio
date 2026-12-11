@@ -31,7 +31,7 @@
 **Lyckat:** Siffran som betyder "fortsätt och förbättra".
 **Stopp:** Siffran som betyder "lägg ned". Det sker automatiskt och sparar bara pengar.
 
-**Support:** Hur mycket kundkontakt som väntas, och hur agenten sköter den.
+**Support och återbetalning:** Hur mycket kundkontakt som väntas, hur agenten sköter den, och återbetalningsregeln (till exempel "full återbetalning inom 14 dagar, utan frågor"). Ditt ja gäller även regeln.
 
 **Risker:** De största riskerna och vad vi gör åt dem. "Det här skulle få oss att ändra oss:" en mening.
 

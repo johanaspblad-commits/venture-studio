@@ -7,10 +7,10 @@ Allt i den här mappen är förslag som väntar på Johans ja. Ingenting här l�
 | 0 | `00-tesen-personalhandbok.md` (Tesen/Personalhandbok) | Godkänt med ändringar 2026-12-11, ej installerat |
 | 1 | `strateg/roll.md` + `strateg/skills/` (Idéjakt, Poängsättning, Testdesign) | Godkänt med ändringar 2026-12-11, ej installerat |
 | 2 | `vd/roll.md` + `vd/skills/` (Urval och plan, Beslutsrapport, Styrning via svar, Nattlig genomgång, Varningar och nödstopp) | Godkänt 2026-12-11, ej installerat |
-| 3 | `byggare/roll.md` + `byggare/skills/` (Minsta säljbara version, Bygga per produkttyp, Självgranskning, Leverans och underhåll) | Utkast, väntar på ja |
-| 4 | Tillväxt | Ej påbörjad |
-| 5 | QA | Ej påbörjad |
-| 6 | Controller | Ej påbörjad |
+| 3 | `byggare/roll.md` + `byggare/skills/` (Minsta säljbara version, Bygga per produkttyp, Självgranskning, Leverans och underhåll) | Godkänt 2026-12-11, ej installerat |
+| 4 | `tillvaxt/` (Hitta köparna, Säljtext, Försök och mätning, Kundsupport) | MVP-utkast, ej installerat |
+| 5 | `qa/` (Grindkontroll, Rapportkontroll, Besked, Efterkontroll) | MVP-utkast, ej installerat |
+| 6 | `controller/` (Kostnadsbok, Daglig kortkontroll, Tak och varningar, Resultat per produkt) | MVP-utkast, ej installerat |
 
 ## Granskade färdiga skills (lästa i sin helhet, ingen kod körd)
 - [ferdinandobons/startup-skill](https://github.com/ferdinandobons/startup-skill) `startup-design` (MIT): lånat ärlighetsprotokoll, faktamärkning, research i rundor, kundröst- och efterfrågesignaler. Inte lånat: storbolagsfokus (marknadsstorlek i miljarder, varumärkesfaser, kundintervjuer).
