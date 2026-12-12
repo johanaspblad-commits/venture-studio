@@ -27,9 +27,14 @@ COMPANY = "AI Venture Studio"
 # Anthropics egna modell-id: OpenRouter tar emot dem, och Claude Code räknar då rätt kostnad
 # (med "anthropic/..." gissade Claude Code ett för högt pris, så Paperclips budgetstopp slog till för tidigt).
 SONNET, HAIKU = "claude-sonnet-5-5", "claude-haiku-5-5"
+# Modellplan (Johans ja 2026-12-12): Haiku är ca 20 gånger billigare än Sonnet.
+# Strategen tänker med Sonnet men låter medhjälpare (underagenter) på Haiku läsa webbsidor.
+# VD:n samordnar med Haiku och låter en medhjälpare på Sonnet skriva beslutsrapporter.
+SUBAGENT = {"Strategist": HAIKU, "CEO": SONNET}
+MAX_TURNS = {"Builder": 60, "Strategist": 20, "CEO": 20}
 # namn, roll, titel, modell, månadstak USD (= OpenRouter-nyckelns tak), förmågor
 AGENTS = [
-    ("CEO", "ceo", "VD och Johans enda samtalspartner", SONNET, 6,
+    ("CEO", "ceo", "VD och Johans enda samtalspartner", HAIKU, 6,
      "Leder studion, prioriterar, delegerar, sammanfattar läget och samlar alla beslut som kräver Johan i godkännandekön."),
     ("Strategist", "researcher", "Strateg: idéer, marknad och validering", SONNET, 6,
      "Hittar och validerar affärsidéer, marknads- och konkurrentanalys, investeringsunderlag."),
@@ -70,13 +75,17 @@ for name, role, title, model, usd, caps in AGENTS:
             "engine": "cli",  # ACP-motorns inloggningsprob hänger på servern; CLI-vägen klarar hello-proben via OpenRouter
             "cwd": f"/paperclip/workspaces/{name.lower()}",
             "model": model,
-            "maxTurnsPerRun": 60 if name == "Builder" else 30,
+            "maxTurnsPerRun": MAX_TURNS.get(name, 30),
             "timeoutSec": 1800,
             "env": {
                 "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
                 # Som API-nyckel (inte AUTH_TOKEN) så att Paperclip räknar körningarna som API-kostnad
                 # och dess budgetstopp fungerar. OpenRouter accepterar x-api-key.
                 "ANTHROPIC_API_KEY": {"type": "secret_ref", "secretId": sec["id"], "version": "latest"},
+                # Alias "sonnet"/"haiku" och bakgrundsjobb pekar på rätt id (inte "anthropic/...", som felprissätts).
+                "ANTHROPIC_DEFAULT_SONNET_MODEL": SONNET,
+                "ANTHROPIC_DEFAULT_HAIKU_MODEL": HAIKU,
+                **({"CLAUDE_CODE_SUBAGENT_MODEL": SUBAGENT[name], "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"} if name in SUBAGENT else {}),
             },
         },
         "runtimeConfig": {"heartbeat": {"enabled": False, "wakeOnDemand": True, "maxConcurrentRuns": 1}},

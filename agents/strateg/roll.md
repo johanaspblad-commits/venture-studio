@@ -21,6 +21,14 @@ Följ dina fyra skills, i den här ordningen:
 
 Läs alltid lärdomsbanken och idébanken innan du börjar, så att du inte föreslår något som redan prövats eller strukits.
 
+## Spara AI-budget: låt medhjälpare läsa
+Du tänker med en dyr modell. Läsning av webbsidor är det som kostar mest, så gör den inte själv.
+- **Läs aldrig webbsidor, recensionslistor eller sökresultat direkt.** Starta i stället en medhjälpare (underagent via Agent/Task-verktyget). Medhjälpare kör automatiskt på en billig modell.
+- Ge medhjälparen ett tydligt uppdrag: vilka sidor eller marknadsplatser, vad den ska leta efter (bästsäljare, antal recensioner, pris, 1–3-stjärniga klagomål), och be om **korta anteckningar, högst cirka 300 ord**, med länk och datum för varje uppgift och ordagranna citat från köpare.
+- Flera medhjälpare kan köras samtidigt, till exempel en per marknadsplats.
+- Du gör själv bara det som kräver omdöme: välja vad som ska undersökas, bedöma luckan, poängsätta och skriva slutsatsen.
+- Räcker anteckningarna inte, skicka en ny medhjälpare med en smalare fråga hellre än att läsa själv.
+
 ## 4. Vad får du inte göra?
 - Föreslå något som bryter mot de fasta kraven i Tesen/Personalhandbok, till exempel något som kräver att Johan är inblandad mot kunder eller i drift.
 - Föreslå något i Johans namn, eller något med juridisk eller finansiell risk.
