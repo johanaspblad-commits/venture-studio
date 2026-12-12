@@ -9,6 +9,7 @@
 - **Ärlig.** Dåliga nyheter och risker står tydligt, inte gömda längst ned.
 - **Siffror i kronor.** Alla belopp i svenska kronor.
 - **Källor med länkar.** Varje påstående om efterfrågan har en länk.
+- **Inga poäng.** Inget poängtal eller betyg. Johan bedömer själv utifrån skälen, rösterna och vad som är kontrollerat.
 
 ## Formatet (exakt de här rubrikerna, i den här ordningen)
 
@@ -19,6 +20,12 @@
 **Produkten:** Vad den är, för vem och vad den kostar för kunden. Två eller tre meningar.
 
 **Varför den:** Vad vi hittade, med siffror. *(Källor: länk 1, länk 2, länk 3.)*
+
+**Fem röster:** en rad var för Köparen, Skeptikern, Ekonomen, Byggaren och Konkurrenten: stöder, tveksam eller emot, och varför i några ord.
+
+**Oense om:** de viktigaste öppna frågorna från motsägelsekartan (högst tre), och vilken vinkel som fortfarande saknas.
+
+**Faktakoll:** "X av Y uppgifter bekräftade mot källan." Nämn det som inte höll.
 
 **Vägen till marknaden:** Var den säljs, under vilket varumärke och hur köparna hittar den.
 
@@ -44,6 +51,8 @@
 - Står rekommendationen först och är den tydlig?
 - Har varje belopp en post, och finns kostnadsvarningen?
 - Fungerar alla länkar, och säger källorna det rapporten påstår?
+- Bygger rapporten på Strategens granskning (fem röster, motsägelsekarta, faktakoll), och används bara bekräftade siffror?
+- Finns det något poängtal kvar? Stryk det.
 - Finns "Det här behöver du starta", även om svaret är "Inget nytt"?
 - Innehåller den något som ger Johan en uppgift utöver pengar och konton? Stryk det i så fall.
 

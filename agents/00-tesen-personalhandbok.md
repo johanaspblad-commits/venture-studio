@@ -11,7 +11,7 @@ Studion bygger en **växande portfölj av små digitala produkter, utan tak på 
 Varje produkt ger små men stadiga intäkter och sköts helt automatiskt. Vi letar inte efter
 stora bolag, utan efter många små, enkla produkter som var och en bär sina egna kostnader.
 
-### Fasta krav (en idé som bryter mot ett av dem stryks direkt, oavsett poäng)
+### Fasta krav (en idé som bryter mot ett av dem stryks direkt, hur bra den än verkar)
 1. **Bara digitalt.** Produkten levereras som fil, tillägg, webbverktyg eller innehåll. Inga fysiska varor, inget lager, ingen frakt.
 2. **Johan är aldrig inblandad mot kunden.** Ingen support från Johan, inga samtal, inga möten. En agent svarar på e-post och betalar hellre tillbaka än diskuterar.
 3. **Helt automatiskt.** Produkten tas fram, säljs, levereras och underhålls av agenterna. Kräver den löpande manuellt arbete av en människa stryks den.
