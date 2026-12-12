@@ -5,7 +5,8 @@
 **När:** varje vecka, när Strategen har lämnat sina idéer.
 
 ## Steg
-1. **Läs** Strategens idéer, idébanken och lärdomsbanken.
+1. **Läs** Strategens granskade idéer (fem röster, motsägelsekarta, faktakoll), idébanken och lärdomsbanken. En idé utan granskning går inte till Johan.
+   Ligger fler idéer i kö för granskning än Strategens tak tillåter, säg det till Johan i veckosummeringen och erbjud att han kör granskningen i sin Claude-chatt, vilket inte kostar studions AI-budget.
 2. **Kontrollera själv** de fasta kraven i Tesen/Personalhandbok. Strategen kan ha missat något. Ett nej stryker idén.
 3. **Stickprov på källorna:** öppna minst två av källorna för varje idé och kontrollera att de säger det Strategen påstår. Stämmer de inte, skicka tillbaka idén.
 4. **Välj** de idéer som är värda Johans tid. Hellre fler idéer än för få, men varje rapport ska vara en idé du själv rekommenderar eller tydligt tycker att Johan bör ta ställning till. Skriv varför de andra väntar.

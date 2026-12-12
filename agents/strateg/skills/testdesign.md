@@ -3,13 +3,13 @@
 **Syfte:** ge varje idé ett eget, billigt test som ger ett tydligt ja eller nej inom 30 dagar, genom att faktiskt sälja.
 
 ## Grundregler
-- **Testa den svagaste punkten.** Testet riktas mot antagandet som Poängsättningen pekade ut. Testa inte det som redan är säkert.
+- **Testa den svagaste punkten.** Testet riktas mot den öppna frågan som *Granskning* pekade ut som svagaste punkten. Testa inte det som redan är säkert.
 - **Produkten är testet.** Bygg den minsta version som går att sälja på riktigt, och mät verkliga köp. Intresseanmälningar, klick och gilla-markeringar räknas inte som bevis.
 - **Inget standardtest.** Väntelista, annons eller smakprov används bara om det är just det som bäst prövar den här idéns svaga punkt. Motivera valet i en mening.
 - **Siffrorna sätts i förväg** och ändras inte under testet.
 
 ## Steg
-1. **Svagaste punkten:** skriv den i en mening (från Poängsättningen).
+1. **Svagaste punkten:** skriv den i en mening (från *Granskning*, steg 6).
 2. **Minsta säljbara version:** vad exakt läggs ut? Hur lång tid tar det för Byggaren? (Mål: högst några dagar.)
 3. **Plats och kanal:** var säljs den, och hur hittar köparna den? Välj efter var just de här köparna redan letar.
 4. **Pris:** utgå från vad konkurrenterna tar och vad kunderna betalar i dag. Skriv varför.

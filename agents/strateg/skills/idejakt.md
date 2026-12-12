@@ -18,7 +18,7 @@
    - för dyr för vad den ger.
 5. **Verklighetskoll:** finns redan en bättre version som löser luckan? Då stryks idén. Kan vi bli tydligt bättre på ett sätt köparen märker direkt?
 6. **Spara** varje lovande idé i idébanken (fält nedan) med originalprodukten, dess försäljning och luckan. Spara även strukna idéer med skälet.
-7. **Poängsätt** enligt skillen *Poängsättning*.
+7. **Pröva mot grinden** i skillen *Granskning* (ja eller nej, inga poäng).
 
 **Förbättra, aldrig kopiera.** Vi tar idén om vad som behövs, inte texten, designen, koden, namnet eller varumärket. Vår produkt ska vara gjord från grunden och tydligt bättre på luckan.
 
@@ -29,7 +29,7 @@
   - öppnat minst **10 produktsidor** på minst **3 marknadsplatser** (med läsbrowsern där vanlig hämtning blir tom),
   - läst minst **30 recensioner eller kommentarer** från köpare, varav så många 1–3-stjärniga som finns,
   - sparat minst **3 idéer** i idébanken (även vilande eller strukna, med skäl).
-- Slutrapporten ska lista vilka sidor du läste (antal per marknadsplats), vilka som blockerade, och de tre bästa idéerna med poäng och vad som saknas för att nå 24.
+- Slutrapporten ska lista vilka sidor du läste (antal per marknadsplats), vilka som blockerade, och de tre bästa idéerna med vad som saknas för att klara grinden.
 - En körning som bara gör webbsökningar räknas inte. Gå till marknadsplatsernas egna sidor.
 
 ## Källkarta
@@ -100,7 +100,7 @@ Kräver en källa inloggning, be VD:n. VD:n tar upp det i en beslutsrapport om d
 - **Luckan**: vad vi gör tydligt bättre, med köparnas egna ord
 - **Källor**: minst tre, med länk och datum
 - **Märkning**: varje viktigt påstående märkt [Fakta], [Uppskattning], [Antagande] eller [Bedömning]
-- **Status**: ny, poängsatt, föreslagen, testas, struken (med skäl)
+- **Status**: ny, vilande (med vad som saknas), klar för granskning, granskad, föreslagen, testas, struken (med skäl). Fälten `score` och `score_detail` används inte längre, lämna dem tomma.
 
 ---
 *Bygger på "Wave 3: Customer & Demand" och "Research Principles" i [ferdinandobons/startup-skill](https://github.com/ferdinandobons/startup-skill) (MIT), anpassat till små digitala produkter och studions tes. Ingen kod från källan används.*
